@@ -1,0 +1,90 @@
+{
+  "_meta": {
+    "title": "MediBridge sample data (SYNTHETIC)",
+    "status": "simulated",
+    "notes": "Synthetic patients, packages, bills and add-on frequencies for demonstration only. Not real patient data and not medical advice. Add-on frequencies are illustrative assumptions to be replaced with data from partner hospitals."
+  },
+  "procedures": {
+    "total_knee_replacement": {
+      "name": "Total knee replacement (one knee)",
+      "addons": [
+        { "item": "Extra ICU / HDU day", "probability": 0.15, "cost_usd": [350, 600], "clinical": true },
+        { "item": "Extra ward night(s)", "probability": 0.3, "cost_usd": [120, 360], "clinical": true },
+        { "item": "Blood transfusion", "probability": 0.08, "cost_usd": [150, 300], "clinical": true },
+        { "item": "Additional imaging (CT/MRI)", "probability": 0.12, "cost_usd": [120, 260], "clinical": true },
+        { "item": "Implant upgrade (premium brand)", "probability": 0.2, "cost_usd": [600, 1400], "clinical": false },
+        { "item": "Extra physiotherapy sessions", "probability": 0.45, "cost_usd": [60, 200], "clinical": false },
+        { "item": "Room upgrade", "probability": 0.25, "cost_usd": [100, 400], "clinical": false },
+        { "item": "Medicines not in package list", "probability": 0.35, "cost_usd": [40, 180], "clinical": true }
+      ],
+      "pre_travel_questions": [
+        "Which implant brand and model is included in the package price?",
+        "How many ICU and ward nights are included, and what is the daily rate beyond that?",
+        "Which pre-operative tests are included? Please list them.",
+        "How many physiotherapy sessions are included?",
+        "Is there a written cap on the total bill, and what happens to costs above it?",
+        "What is the rate for a companion's stay and meals?"
+      ]
+    }
+  },
+  "cases": {
+    "MB-1042": {
+      "patient": "Fatima A. (synthetic)",
+      "age": 61,
+      "from": "Dubai, UAE",
+      "procedure_key": "total_knee_replacement",
+      "hospital": "Sample Orthopaedic Hospital, Mumbai (fictional)",
+      "family_contact": "Son: Omar (synthetic)",
+      "family_language": "Arabic",
+      "case_manager_language": "English",
+      "currency": "USD",
+      "package": {
+        "price": 6000,
+        "cap": 6600,
+        "nights_ward": 4,
+        "nights_icu": 1,
+        "includes": [
+          { "code": "SURG", "item": "Surgeon and anaesthetist fees" },
+          { "code": "IMPL-STD", "item": "Standard knee implant" },
+          { "code": "OT", "item": "Operation theatre charges" },
+          { "code": "ICU", "item": "ICU stay", "quantity": 1, "unit": "day" },
+          { "code": "WARD", "item": "Twin-sharing ward stay", "quantity": 4, "unit": "night" },
+          { "code": "PREOP", "item": "Pre-operative tests: CBC, KFT, LFT, ECG, chest X-ray, knee X-ray" },
+          { "code": "MED-STD", "item": "Medicines and consumables as per package list" },
+          { "code": "PHYSIO", "item": "Physiotherapy sessions", "quantity": 2, "unit": "session" }
+        ],
+        "rates": { "ICU": 450, "WARD": 120, "PHYSIO": 30 }
+      },
+      "bills": {
+        "interim-1": {
+          "date_offset_days": -1,
+          "lines": [
+            { "line_id": "L1", "code": "PKG", "description": "Knee replacement package", "amount": 6000 },
+            { "line_id": "L2", "code": "ICU", "description": "ICU stay - additional day (day 2)", "quantity": 1, "amount": 450, "ordered_by": "Treating surgeon", "urgent": true },
+            { "line_id": "L3", "code": "IMG-CT", "description": "CT scan, right knee", "amount": 180, "ordered_by": "Treating surgeon", "urgent": false },
+            { "line_id": "L4", "code": "IMPL-PREM", "description": "Implant upgrade to premium brand", "amount": 900, "ordered_by": "Billing desk", "urgent": false },
+            { "line_id": "L5", "code": "PREOP-CBC", "description": "Complete blood count (CBC)", "amount": 35 },
+            { "line_id": "L6", "code": "ROOM-UPG", "description": "Room upgrade to single deluxe x2 nights", "quantity": 2, "amount": 300, "requested_by": "Not recorded", "urgent": false },
+            { "line_id": "L7", "code": "PHYSIO", "description": "Physiotherapy sessions", "quantity": 5, "amount": 150 },
+            { "line_id": "L8", "code": "MED-X", "description": "Medicines outside package list", "amount": 95, "ordered_by": "Treating surgeon", "urgent": true }
+          ]
+        },
+        "final": {
+          "date_offset_days": 3,
+          "lines": [
+            { "line_id": "F1", "code": "PKG", "description": "Knee replacement package", "amount": 6000 },
+            { "line_id": "F2", "code": "ICU", "description": "ICU stay - additional day (day 2)", "quantity": 1, "amount": 450, "ordered_by": "Treating surgeon", "urgent": true },
+            { "line_id": "F3", "code": "IMG-CT", "description": "CT scan, right knee", "amount": 180, "ordered_by": "Treating surgeon", "urgent": false },
+            { "line_id": "F4", "code": "IMPL-PREM", "description": "Implant upgrade to premium brand", "amount": 900, "ordered_by": "Billing desk", "urgent": false },
+            { "line_id": "F5", "code": "PREOP-CBC", "description": "Complete blood count (CBC)", "amount": 35 },
+            { "line_id": "F6", "code": "ROOM-UPG", "description": "Room upgrade to single deluxe x2 nights", "quantity": 2, "amount": 300, "requested_by": "Not recorded", "urgent": false },
+            { "line_id": "F7", "code": "PHYSIO", "description": "Physiotherapy sessions", "quantity": 5, "amount": 150 },
+            { "line_id": "F8", "code": "MED-X", "description": "Medicines outside package list", "amount": 95, "ordered_by": "Treating surgeon", "urgent": true },
+            { "line_id": "F9", "code": "WARD", "description": "Ward stay - extra night (night 5)", "quantity": 1, "amount": 140, "ordered_by": "Treating surgeon", "urgent": false },
+            { "line_id": "F10", "code": "ADMIN", "description": "Administrative and documentation fee", "amount": 75 }
+          ]
+        }
+      }
+    }
+  }
+}

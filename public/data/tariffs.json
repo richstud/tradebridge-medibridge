@@ -1,0 +1,85 @@
+{
+  "_meta": {
+    "title": "TradeBridge tariff dataset (prototype)",
+    "status": "verify",
+    "notes": "Prototype dataset for 8 product lines. Duty rates and rules of origin must be verified against the official India-UAE CEPA schedules (Annex on Tariff Commitments and Chapter on Rules of Origin) before commercial use. UAE MFN rates follow the GCC Common External Tariff (generally 5%).",
+    "general_rule_of_origin": { "rvc_min_percent": 40, "tariff_shift": "CTSH", "cumulation": "UAE-origin materials count as originating" },
+    "inr_per_aed": 23.0,
+    "freight_insurance_uplift": 0.05
+  },
+  "lines": [
+    {
+      "hs_code": "621142",
+      "description": "Women's garments of cotton, n.e.s. (e.g. kurtas, kurtis with chikankari embroidery)",
+      "keywords": ["kurta", "kurti", "chikankari", "chikan", "embroidered", "women", "cotton", "garment", "tunic", "ethnic wear"],
+      "uae_mfn_percent": 5,
+      "cepa_percent": 0,
+      "rule_of_origin": { "rvc_min_percent": 40, "tariff_shift": "CTSH" },
+      "verify": true
+    },
+    {
+      "hs_code": "620442",
+      "description": "Women's dresses of cotton",
+      "keywords": ["dress", "women", "cotton", "anarkali", "gown", "frock"],
+      "uae_mfn_percent": 5,
+      "cepa_percent": 0,
+      "rule_of_origin": { "rvc_min_percent": 40, "tariff_shift": "CTSH" },
+      "verify": true
+    },
+    {
+      "hs_code": "630221",
+      "description": "Bed linen of cotton, printed (e.g. block-printed bedsheets)",
+      "keywords": ["bedsheet", "bed sheet", "bed linen", "block print", "jaipuri", "printed", "cotton", "home textile"],
+      "uae_mfn_percent": 5,
+      "cepa_percent": 0,
+      "rule_of_origin": { "rvc_min_percent": 40, "tariff_shift": "CTSH" },
+      "verify": true
+    },
+    {
+      "hs_code": "830629",
+      "description": "Statuettes and other ornaments of base metal (e.g. brass idols, decor)",
+      "keywords": ["brass", "statue", "idol", "ornament", "decor", "handicraft", "metal", "moradabad", "figurine"],
+      "uae_mfn_percent": 5,
+      "cepa_percent": 0,
+      "rule_of_origin": { "rvc_min_percent": 40, "tariff_shift": "CTSH" },
+      "verify": true
+    },
+    {
+      "hs_code": "741880",
+      "description": "Table, kitchen or household articles of copper or brass",
+      "keywords": ["brass", "copper", "utensil", "kitchenware", "tableware", "bowl", "plate", "lota", "household"],
+      "uae_mfn_percent": 5,
+      "cepa_percent": 0,
+      "rule_of_origin": { "rvc_min_percent": 40, "tariff_shift": "CTSH" },
+      "verify": true
+    },
+    {
+      "hs_code": "640399",
+      "description": "Footwear with outer soles of rubber/plastics/leather and uppers of leather (e.g. leather shoes)",
+      "keywords": ["shoe", "shoes", "footwear", "leather", "kanpur", "agra", "boot", "sandal", "mojari"],
+      "uae_mfn_percent": 5,
+      "cepa_percent": 0,
+      "rule_of_origin": { "rvc_min_percent": 40, "tariff_shift": "CTSH" },
+      "verify": true
+    },
+    {
+      "hs_code": "091030",
+      "description": "Turmeric (curcuma)",
+      "keywords": ["turmeric", "haldi", "spice", "curcuma", "powder"],
+      "uae_mfn_percent": 5,
+      "cepa_percent": 0,
+      "rule_of_origin": { "wholly_obtained": true },
+      "verify": true
+    },
+    {
+      "hs_code": "100630",
+      "description": "Semi-milled or wholly milled rice (e.g. basmati)",
+      "keywords": ["rice", "basmati", "grain", "milled"],
+      "uae_mfn_percent": 0,
+      "cepa_percent": 0,
+      "rule_of_origin": { "wholly_obtained": true },
+      "verify": true,
+      "note": "Staple foods may already enter the UAE duty-free; if so CEPA gives no extra duty saving. Verify."
+    }
+  ]
+}

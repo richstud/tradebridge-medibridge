@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MediBridge — Bill-Shock Guardian for cross-border patients</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body class="medi">
+  <header class="topbar">
+    <div class="brand"><div class="logo">MB</div><div><h1>MediBridge · Bill-Shock Guardian</h1><p class="tag">No surprise hospital bills for patients treated abroad.</p></div></div>
+    <nav><a href="/">Home</a><a href="/tradebridge/">TradeBridge AI</a></nav>
+  </header>
+  <div class="banner">Prototype with <b>synthetic</b> patients and bills. MediBridge checks bills against the agreed package only — it never gives medical advice, and emergency care is never delayed.</div>
+
+  <main class="layout">
+    <aside>
+      <div class="panel">
+        <h3>Try a task</h3>
+        <div id="presets"></div>
+      </div>
+      <div class="panel">
+        <h3>Your goal</h3>
+        <textarea id="goal" placeholder="Describe what you need…"></textarea>
+        <button class="btn wide" id="run">Run agent</button>
+        <p class="muted" style="margin-top:10px">The family approves non-emergency extras. Clinical questions always go to the treating doctor.</p>
+      </div>
+    </aside>
+
+    <section class="timeline" id="timeline">
+      <div class="empty"><b>Pick a stage of the patient journey.</b>Before travel, during the stay, or at discharge. Every step appears here.</div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h3>This run</h3>
+        <div class="metrics">
+          <div class="metric"><b id="m-turns">0</b><span>model turns</span></div>
+          <div class="metric"><b id="m-steps">0</b><span>tool steps</span></div>
+          <div class="metric"><b id="m-approvals">0</b><span>approvals</span></div>
+          <div class="metric"><b id="m-cost">$0.000</b><span>AI cost</span></div>
+          <div class="metric"><b id="m-time">0s</b><span>elapsed</span></div>
+          <div class="metric"><b id="m-tokens">0k</b><span>tokens</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Outputs</h3>
+        <div id="side-docs"><p class="muted">Letters, family messages and decisions will appear here.</p></div>
+      </div>
+      <div class="panel">
+        <h3>Audit</h3>
+        <button class="btn ghost wide" id="download-log">Download audit log</button>
+        <p class="muted" style="margin-top:8px">Every check, message and family decision is recorded. <a href="#" id="change-code">Change access code</a></p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { mountAgentPage, escHtml } from "/assets/app.js";
+    import { createMediBridgeTools } from "/assets/mb-tools.js";
+    import { renderPdf } from "/assets/pdf.js";
+    import { MB_FORMAT } from "/assets/formatters.js";
+
+    const presets = [
+      {
+        title: "Before travel: what will it really cost?",
+        hint: "Risk-adjusted estimate and questions for the hospital",
+        goal: "Case MB-1042. My mother is travelling from Dubai to Mumbai for a knee replacement. The hospital quoted USD 6,000. What could the final bill really be, and what should we ask the hospital in writing before we travel? Please explain it to the family in Arabic."
+      },
+      {
+        title: "During the stay: check the interim bill",
+        hint: "Flags charges outside the package; family decides",
+        goal: "Case MB-1042. We just received interim bill interim-1. Check it against our package, explain anything unexpected to the family in Arabic, and help us decide what to accept."
+      },
+      {
+        title: "At discharge: reconcile the final bill",
+        hint: "Final reconciliation and a billing clarification letter",
+        goal: "Case MB-1042. The final bill (final) has arrived. Reconcile it against the package, show what was approved and what is unjustified, and draft a billing clarification letter for the hospital."
+      }
+    ];
+
+    const labels = {
+      get_case: "Load case and package",
+      build_risk_adjusted_estimate: "Risk-adjusted cost estimate",
+      load_bill: "Load hospital bill",
+      audit_bill: "Audit bill against package",
+      notify_family: "Message to family",
+      record_decision: "Record family decision",
+      generate_dispute_letter: "Draft billing clarification letter"
+    };
+
+    function renderSide(store, box) {
+      const docs = (store.documents || []).map((d) => `<li><a href="${d.url}" download="${escHtml(d.name)}">${escHtml(d.name)}</a> <span class="pill">PDF</span></li>`);
+      const msgs = (store.messages || []).map((m) => `<li><span class="pill">${escHtml(m.language)}</span> family message
+        <details><summary>View</summary><p ${/arab/i.test(m.language) ? 'dir="rtl" lang="ar"' : ""}>${escHtml(m.message).replace(/\n/g, "<br/>")}</p>${m.english_copy ? `<p class="muted">${escHtml(m.english_copy).replace(/\n/g, "<br/>")}</p>` : ""}</details></li>`);
+      const dec = Object.entries(store.decisions || {}).map(([k, v]) => `<li>${escHtml(k.split(":")[1])}: <strong>${escHtml(v.decision)}</strong> <span class="pill">decision</span></li>`);
+      const all = [...docs, ...msgs, ...dec];
+      box.innerHTML = all.length ? `<ul class="doclist">${all.join("")}</ul>` : `<p class="muted">Letters, family messages and decisions will appear here.</p>`;
+    }
+
+    mountAgentPage({
+      agent: "medibridge",
+      presets,
+      labels,
+      formatters: MB_FORMAT,
+      renderSide,
+      buildTools: async (store) => {
+        const data = await fetch("/data/medibridge.json").then((r) => r.json());
+        const tools = createMediBridgeTools({ data, renderPdf, store });
+        // refresh the side panel after decisions and messages too
+        const wrap = (name) => { const f = tools[name]; tools[name] = async (i) => { const r = await f(i); renderSide(store, document.getElementById("side-docs")); return r; }; };
+        ["notify_family", "record_decision"].forEach(wrap);
+        return tools;
+      }
+    });
+  </script>
+</body>
+</html>

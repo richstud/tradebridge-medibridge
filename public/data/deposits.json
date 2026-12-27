@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "title": "DepositBack sample trader data (SIMULATED)",
+    "status": "simulated",
+    "trader": "Al Noor General Trading LLC (fictional), Deira, Dubai",
+    "notes": "Sample import-for-re-export bills of entry. Dates are offsets in days from the evaluation date so the demo always shows live deadlines. Not real customs data.",
+    "rules": {
+      "deposit_percent_of_cif": 5,
+      "reexport_window_days": 180,
+      "docs_after_exit_days": 90,
+      "claim_rejected_after_expiry_days": 120,
+      "deduction_tiers_after_expiry": [
+        { "up_to_days": 30, "deduct_percent": 10 },
+        { "up_to_days": 120, "deduct_percent": 50 }
+      ],
+      "late_fine_first_month_aed": 1000,
+      "verify": true,
+      "sources": [
+        "Dubai Customs: supporting-document deadline for refund claims extended from 30 to 90 days (2026 announcement).",
+        "Dubai Customs offences table: claims submitted after 120 days from expiry are rejected; late re-export fine AED 1,000 per bill of entry for the first month.",
+        "Re-export window and deduction tiers: confirm with Dubai Customs / a licensed broker."
+      ]
+    },
+    "required_docs": {
+      "sea": ["Export declaration (exit bill of entry)", "Bill of lading", "Commercial invoice"],
+      "air": ["Export declaration (exit bill of entry)", "Air waybill", "Commercial invoice"],
+      "land": ["Export declaration (exit bill of entry)", "Land exit certificate (border)", "Commercial invoice"]
+    },
+    "doc_owner": {
+      "Export declaration (exit bill of entry)": "Customs broker",
+      "Bill of lading": "Shipping line / freight forwarder",
+      "Air waybill": "Airline / freight forwarder",
+      "Land exit certificate (border)": "Transporter",
+      "Commercial invoice": "Trader (own records)"
+    }
+  },
+  "bills": [
+    { "boe_number": "IRE-2026-104471", "goods": "Brass decor items (origin India)", "cif_aed": 368000, "import_offset_days": -150, "exit_offset_days": -40, "mode": "sea", "destination": "Nairobi, Kenya", "docs_received": ["Export declaration (exit bill of entry)", "Commercial invoice"] },
+    { "boe_number": "IRE-2026-104502", "goods": "Cotton bed linen (origin India)", "cif_aed": 212000, "import_offset_days": -95, "exit_offset_days": -20, "mode": "sea", "destination": "Muscat, Oman", "docs_received": ["Export declaration (exit bill of entry)", "Bill of lading", "Commercial invoice"] },
+    { "boe_number": "IRE-2026-104533", "goods": "Leather footwear (origin India)", "cif_aed": 154000, "import_offset_days": -170, "exit_offset_days": null, "mode": "land", "destination": "Riyadh, Saudi Arabia", "docs_received": [] },
+    { "boe_number": "IRE-2026-104560", "goods": "Basmati rice (origin India)", "cif_aed": 96000, "import_offset_days": -60, "exit_offset_days": -12, "mode": "land", "destination": "Doha, Qatar", "docs_received": ["Export declaration (exit bill of entry)", "Commercial invoice"] },
+    { "boe_number": "IRE-2026-104588", "goods": "Embroidered kurtas (origin India)", "cif_aed": 128000, "import_offset_days": -30, "exit_offset_days": null, "mode": "air", "destination": "Lagos, Nigeria", "docs_received": [] },
+    { "boe_number": "IRE-2026-104611", "goods": "Copper kitchenware (origin India)", "cif_aed": 88000, "import_offset_days": -205, "exit_offset_days": null, "mode": "sea", "destination": "Dar es Salaam, Tanzania", "docs_received": [] }
+  ]
+}

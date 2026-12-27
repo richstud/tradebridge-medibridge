@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TradeBridge AI — India to Dubai export and re-export agent</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">TB</div><div><h1>TradeBridge AI</h1><p class="tag">From Indian factory to Dubai re-export, without losing a dirham.</p></div></div>
+    <nav><a href="/">Home</a><a href="/medibridge/">MediBridge</a></nav>
+  </header>
+  <div class="banner">Prototype. Tariff data is marked <b>verify</b>; DepositBack uses <b>simulated</b> bills of entry. Emails, documents and claims are drafts — nothing is sent or filed without your approval.</div>
+
+  <main class="layout">
+    <aside>
+      <div class="panel">
+        <h3>Try a task</h3>
+        <div id="presets"></div>
+      </div>
+      <div class="panel">
+        <h3>Your goal</h3>
+        <textarea id="goal" placeholder="Describe what you want the agent to do…"></textarea>
+        <button class="btn wide" id="run">Run agent</button>
+        <p class="muted" style="margin-top:10px">The agent decides its own steps. It will stop to ask you when unsure and before any outward action.</p>
+      </div>
+    </aside>
+
+    <section class="timeline" id="timeline">
+      <div class="empty"><b>Pick a task or write your own goal.</b>Every step the agent takes will appear here — tools used, decisions, approvals and the result.</div>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h3>This run</h3>
+        <div class="metrics">
+          <div class="metric"><b id="m-turns">0</b><span>model turns</span></div>
+          <div class="metric"><b id="m-steps">0</b><span>tool steps</span></div>
+          <div class="metric"><b id="m-approvals">0</b><span>approvals</span></div>
+          <div class="metric"><b id="m-cost">$0.000</b><span>AI cost</span></div>
+          <div class="metric"><b id="m-time">0s</b><span>elapsed</span></div>
+          <div class="metric"><b id="m-tokens">0k</b><span>tokens</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Outputs</h3>
+        <div id="side-docs"><p class="muted">Documents, drafts and requests will appear here.</p></div>
+      </div>
+      <div class="panel">
+        <h3>Audit</h3>
+        <button class="btn ghost wide" id="download-log">Download audit log</button>
+        <p class="muted" style="margin-top:8px">Every tool call, approval and answer is recorded. <a href="#" id="change-code">Change access code</a></p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { mountAgentPage, escHtml } from "/assets/app.js";
+    import { createTradeBridgeTools } from "/assets/tb-tools.js";
+    import { searchApi } from "/assets/engine.js";
+    import { renderPdf } from "/assets/pdf.js";
+    import { TB_FORMAT } from "/assets/formatters.js";
+
+    const presets = [
+      {
+        title: "Export: chikankari kurtas to the UAE",
+        hint: "Duty check, Origin Optimizer, safe buyers, documents",
+        goal: "I am Lucknow Chikan Crafts, a small manufacturer in Lucknow. I make chikankari embroidered cotton kurtas for women, about 500 pieces a month. One shipment is worth about INR 10,00,000 FOB. My inputs per shipment: cotton fabric imported from China INR 6,50,000 (heading 5208), embroidery thread from India INR 60,000, buttons from China INR 30,000. Can I sell to the UAE duty-free under CEPA? If not, what should I change? Then find 3 safe UAE buyers and prepare documents for a trial order of 200 kurtas at USD 18 each, FOB Nhava Sheva."
+      },
+      {
+        title: "DepositBack: review my re-export deposits",
+        hint: "Money at risk, missing proof of exit, refund claims",
+        goal: "I am Al Noor General Trading in Dubai. Review all my import-for-re-export deposits. Tell me how much money is at risk and why, request any missing proof of exit from whoever must supply it, and prepare refund claims for anything that is ready."
+      },
+      {
+        title: "Quick check: brass decor items",
+        hint: "Shows the agent asking when it is unsure",
+        goal: "I export brass items from Moradabad. What duty will my UAE buyer pay, and do I need a certificate of origin?"
+      }
+    ];
+
+    const labels = {
+      classify_product: "Identify HS code",
+      check_cepa_duty: "Check CEPA duty & rule of origin",
+      origin_optimizer: "Origin Optimizer",
+      search_uae_buyers: "Search UAE buyers (live web)",
+      buyer_safety_check: "Buyer safety check",
+      save_outreach_draft: "Save outreach draft",
+      generate_export_documents: "Generate export documents",
+      list_reexport_deposits: "DepositBack: review deposits",
+      check_exit_proof: "DepositBack: check proof of exit",
+      request_missing_document: "DepositBack: draft document request",
+      prepare_refund_claim: "DepositBack: prepare refund claim"
+    };
+
+    function renderSide(store, box) {
+      const docs = (store.documents || []).map((d) => `<li><a href="${d.url}" download="${escHtml(d.name)}">${escHtml(d.name)}</a> <span class="pill">PDF</span></li>`);
+      const drafts = (store.drafts || []).map((d) => `<li><strong>${escHtml(d.buyer)}</strong> <span class="pill">email draft</span><br/><span class="muted">${escHtml(d.subject)}</span>
+        <details><summary>View</summary><p>${escHtml(d.body_en).replace(/\n/g, "<br/>")}</p>${d.body_ar ? `<p dir="rtl" lang="ar">${escHtml(d.body_ar).replace(/\n/g, "<br/>")}</p>` : ""}</details></li>`);
+      const reqs = (store.requests || []).map((r) => `<li><strong>${escHtml(r.document)}</strong> <span class="pill">request</span><br/><span class="muted">To ${escHtml(r.recipient)} · ${escHtml(r.boe_number)}</span>
+        <details><summary>View</summary><p>${escHtml(r.message).replace(/\n/g, "<br/>")}</p></details></li>`);
+      const all = [...docs, ...drafts, ...reqs];
+      box.innerHTML = all.length ? `<ul class="doclist">${all.join("")}</ul>` : `<p class="muted">Documents, drafts and requests will appear here.</p>`;
+    }
+
+    mountAgentPage({
+      agent: "tradebridge",
+      presets,
+      labels,
+      formatters: TB_FORMAT,
+      renderSide,
+      buildTools: async (store) => {
+        const [tariffs, deposits] = await Promise.all([
+          fetch("/data/tariffs.json").then((r) => r.json()),
+          fetch("/data/deposits.json").then((r) => r.json())
+        ]);
+        return createTradeBridgeTools({ tariffs, deposits, search: searchApi, renderPdf, store });
+      }
+    });
+  </script>
+</body>
+</html>
