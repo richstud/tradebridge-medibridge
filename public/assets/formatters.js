@@ -11,8 +11,12 @@ export const TB_FORMAT = {
     return `<table class="mini"><tr><th>HS code</th><th>Description</th><th>Confidence</th></tr>${o.candidates.map((c) => `<tr><td>${e(c.hs_code)}</td><td>${e(c.description)}</td><td>${Math.round(c.confidence * 100)}%</td></tr>`).join("")}</table>
       <p>${o.needs_confirmation ? badge("Low confidence — will ask you", "warn") : badge("Confident match", "ok")} ${flag(o.data_status)}</p>`;
   },
+  search_hs_codes: (o) => o.results?.length
+    ? `<table class="mini"><tr><th>HS code</th><th>Official description</th></tr>${o.results.slice(0, 6).map((r) => `<tr><td>${e(r.hs_code)}</td><td>${e(r.description)}</td></tr>`).join("")}</table><p class="muted">Searched ${n(o.total_matches)} matches in 5,613 HS codes for: ${e((o.searched_terms || []).join(", "))}</p>`
+    : `<p>No matching HS codes for "${e(o.query)}".</p>`,
+  lookup_hs_code: (o) => o.valid ? `<p>${badge("Valid HS code", "ok")} <b>${e(o.hs_code)}</b> — ${e(o.description)}</p>` : `<p>${badge("Not a valid code", "bad")} ${e(o.hs_code)}</p>`,
   check_cepa_duty: (o) => o.found
-    ? `<p><b>${e(o.hs_code)}</b> ${e(o.description)}</p><p>UAE duty today: <b>${o.uae_mfn_duty_percent}%</b> → with CEPA origin: <b>${o.cepa_duty_percent_for_indian_origin}%</b> · saves <b>AED ${n(o.saving_per_100000_aed_cif)}</b> per AED 100,000 of goods</p><p class="muted">Rule of origin: ${e(JSON.stringify(o.rule_of_origin))}</p><p>${flag(o.data_status)}</p>`
+    ? `<p><b>${e(o.hs_code)}</b> ${e(o.description)}</p><p>UAE duty today: <b>${o.uae_mfn_duty_percent}%</b> → with CEPA origin: <b>${o.cepa_duty_percent_for_indian_origin}%</b> · saves <b>AED ${n(o.saving_per_100000_aed_cif)}</b> per AED 100,000 of goods</p><p class="muted">Rule of origin: ${e(JSON.stringify(o.rule_of_origin))}</p>${o.estimated ? `<p>${badge("ESTIMATED — general rule", "warn")} <span class="muted">${e(o.note)}</span></p>` : ""}<p>${flag(o.data_status)}</p>`
     : `<p>${e(o.message)}</p>`,
   origin_optimizer: (o) => {
     if (o.error) return null;

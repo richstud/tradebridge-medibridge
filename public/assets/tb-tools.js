@@ -47,14 +47,81 @@ export function classifyProduct(tariffs, description) {
   };
 }
 
-export function checkCepaDuty(tariffs, hsCode) {
+// ---- Full HS nomenclature search (5,613 six-digit subheadings) ----
+const SYNONYMS = {
+  chili: ["capsicum"], chilli: ["capsicum"], chillies: ["capsicum"], mirch: ["capsicum"], paprika: ["capsicum"],
+  haldi: ["turmeric"], jeera: ["cumin"], dhania: ["coriander"], elaichi: ["cardamom"], laung: ["cloves"], saunf: ["fennel"],
+  methi: ["fenugreek"], ajwain: ["seeds"], kalonji: ["seeds"], hing: ["asafoetida"],
+  agarbatti: ["agarbatti"], incense: ["agarbatti"], dhoop: ["agarbatti"],
+  ghee: ["milk", "fats"], paneer: ["cheese"], makhana: ["nuts"], atta: ["flour", "wheat"], besan: ["flour"],
+  kurta: ["garments"], kurti: ["garments"], saree: ["fabrics", "woven"], sari: ["fabrics", "woven"], dupatta: ["shawls"],
+  chappal: ["footwear"], jutti: ["footwear"], mojari: ["footwear"], rug: ["carpets"], durrie: ["carpets"],
+  brass: ["copper"], idol: ["statuettes"], statue: ["statuettes"], diya: ["lamps"], jewelry: ["jewellery"], gold: ["gold", "precious metal"], silver: ["silver", "precious metal"],
+  powder: ["ground"], powdered: ["ground"], basmati: ["rice", "milled"],
+  pickle: ["vegetables", "preserved"], achar: ["vegetables", "preserved"], namkeen: ["food", "preparations"], papad: ["food", "preparations"],
+};
+// Form words describe a product's state, not what it is; they only break ties.
+const GENERIC = new Set(["powder", "ground", "crushed", "dried", "dry", "whole", "red", "green", "black", "white", "stick", "sticks", "handmade", "hand", "raw", "cut", "sliced", "printed", "plain", "small", "large", "piece", "pieces", "set", "sets", "type", "milled", "precious metal"]);
+const STOP = new Set(["the", "and", "for", "with", "from", "made", "india", "indian", "uae", "export", "item", "items", "product", "products", "our", "my", "pure", "best", "quality", "premium", "fresh", "new"]);
+
+export function searchHsCodes(hs6, query, max = 8) {
+  const words = String(query || "").toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !STOP.has(w));
+  const terms = [...new Set(words.flatMap((w) => [w.replace(/(es|s)$/, ""), ...(SYNONYMS[w] || [])]))];
+  if (!terms.length) return { query, results: [], message: "Give a product name or material." };
+  const scored = [];
+  const core = terms.filter((t) => !GENERIC.has(t));
+  for (const [code, desc, heading] of hs6.codes) {
+    const d = desc.toLowerCase(), h = heading.toLowerCase();
+    let score = 0, coreHits = 0;
+    for (const t of terms) {
+      const g = GENERIC.has(t);
+      if (d.includes(t)) { score += g ? 1 : 3; if (!g) coreHits++; }
+      else if (h.includes(t)) { score += g ? 0.5 : 2; if (!g) coreHits++; }
+    }
+    if (core.length ? coreHits > 0 : score > 0) scored.push({ code, desc, heading, score, coreHits });
+  }
+  scored.sort((a, b) => b.coreHits - a.coreHits || b.score - a.score || a.desc.length - b.desc.length);
+  return {
+    query,
+    searched_terms: terms,
+    results: scored.slice(0, max).map((s) => ({ hs_code: s.code, description: s.desc, heading: s.heading })),
+    total_matches: scored.length,
+    source: "HS nomenclature, 6-digit (open data). Confirm the 8-digit ITC-HS code with DGFT or your customs broker.",
+  };
+}
+
+export function lookupHsCode(hs6, hsCode) {
+  const hs = normHs(hsCode);
+  const row = hs6.codes.find((c) => c[0] === hs);
+  if (!row) return { valid: false, hs_code: hs, message: "Not a valid 6-digit HS subheading. Use search_hs_codes." };
+  return { valid: true, hs_code: hs, description: row[1], heading: row[2] };
+}
+
+export function checkCepaDuty(tariffs, hsCode, hs6) {
   const hs = normHs(hsCode);
   const line = tariffs.lines.find((l) => l.hs_code === hs);
   if (!line) {
+    const known = hs6 ? lookupHsCode(hs6, hs) : null;
+    if (known?.valid) {
+      return {
+        found: true,
+        estimated: true,
+        hs_code: hs,
+        description: known.description,
+        uae_mfn_duty_percent: 5,
+        cepa_duty_percent_for_indian_origin: 0,
+        duty_saving_percent: 5,
+        saving_per_100000_aed_cif: 5000,
+        rule_of_origin: tariffs._meta.general_rule_of_origin,
+        cumulation: tariffs._meta.general_rule_of_origin.cumulation,
+        note: "Estimated with the general rule: most goods pay 5% UAE duty (GCC common tariff), and most Indian-origin lines are duty-free under CEPA. Some lines are excluded or phased, and some foods are already 0%. Confirm this exact line in the official CEPA schedule (Indian Trade Portal / DGFT Trade Connect).",
+        data_status: "verify: general rule, line not yet in the detailed dataset",
+      };
+    }
     return {
       found: false,
       hs_code: hs,
-      message: "HS code not in the prototype dataset. Confirm the code or check the official CEPA schedule.",
+      message: "Not a valid HS code. Use search_hs_codes to find the right one.",
       general_rule: tariffs._meta.general_rule_of_origin,
     };
   }
@@ -311,11 +378,15 @@ export function buildClaimPack(deposits, asOfStr, boe) {
 
 // Factory used by the browser. deps: { tariffs, deposits, search(query,max), renderPdf(kind, model), store }
 export function createTradeBridgeTools(deps) {
-  const { tariffs, deposits, search, renderPdf, store } = deps;
+  const { tariffs, deposits, search, renderPdf, store, loadHs6 } = deps;
   const asOf = () => store.asOf || null;
+  let hs6 = null;
+  const getHs6 = async () => (hs6 ||= await loadHs6());
   return {
     classify_product: async ({ description }) => classifyProduct(tariffs, description),
-    check_cepa_duty: async ({ hs_code }) => checkCepaDuty(tariffs, hs_code),
+    search_hs_codes: async ({ query }) => searchHsCodes(await getHs6(), query),
+    lookup_hs_code: async ({ hs_code }) => lookupHsCode(await getHs6(), hs_code),
+    check_cepa_duty: async ({ hs_code }) => checkCepaDuty(tariffs, hs_code, await getHs6()),
     origin_optimizer: async (input) => originOptimizer(tariffs, input),
     search_uae_buyers: async ({ product, buyer_type, city }) => {
       const q = `${buyer_type || "importer OR wholesaler OR distributor"} of ${product} in ${city || "Dubai"} UAE`;

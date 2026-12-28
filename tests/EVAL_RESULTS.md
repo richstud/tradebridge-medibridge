@@ -2,7 +2,7 @@
 
 Run date: 2026-12-28 · Evaluation date for deadlines: 2026-12-28
 
-**46 / 46 cases passed (100%).**
+**56 / 56 cases passed (100%).**
 
 | Area | Passed |
 |---|---|
@@ -13,6 +13,7 @@ Run date: 2026-12-28 · Evaluation date for deadlines: 2026-12-28
 | DepositBack | 6 / 6 |
 | Bill audit | 10 / 10 |
 | Cost estimate | 1 / 1 |
+| HS search (full list) | 10 / 10 |
 
 | Case | Area | Input | Expected | Got | Result |
 |---|---|---|---|---|---|
@@ -62,3 +63,13 @@ Run date: 2026-12-28 · Evaluation date for deadlines: 2026-12-28
 | M09 | Bill audit | F9 | {"cat":"outside_package_needs_approval+rate_or_quantity_dispute","overcharge":20} | outside_package_needs_approval+rate_or_quantity_dispute (over 20) | ✅ |
 | M10 | Bill audit | F10 | {"cat":"not_in_package_no_basis"} | not_in_package_no_basis (over 75) | ✅ |
 | M11 | Cost estimate | MB-1042 | {"p90_above_cap":true} | P50 6388, P90 7332, cap 6600 | ✅ |
+| S01 | HS search (full list) | chilli powder | {"top":"090422"} | 090422, 090421, 090412 | ✅ |
+| S02 | HS search (full list) | dried red chilli | {"top":"090421"} | 090421, 090422, 070960 | ✅ |
+| S03 | HS search (full list) | haldi powder | {"top":"091030"} | 091030 | ✅ |
+| S04 | HS search (full list) | jeera | {"in3":"090931"} | 090932, 090931, 090922 | ✅ |
+| S05 | HS search (full list) | agarbatti incense sticks | {"top":"330741"} | 330741 | ✅ |
+| S06 | HS search (full list) | basmati rice | {"top":"100630"} | 100630, 100640, 100620 | ✅ |
+| S07 | HS search (full list) | ghee | {"top":"040590"} | 040590, 040510, 040520 | ✅ |
+| S08 | HS search (full list) | cotton bed linen printed | {"top":"630221"} | 630221, 630231, 630239 | ✅ |
+| S09 | HS search (full list) | hand knotted wool carpet | {"top":"570110"} | 570110, 570190, 570241 | ✅ |
+| S10 | HS search (full list) | 090422 | {"estimated":true,"saving":5} | estimated=true saving=5 | ✅ |

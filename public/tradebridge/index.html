@@ -83,6 +83,8 @@
 
     const labels = {
       classify_product: "Identify HS code",
+      search_hs_codes: "Search full HS code list",
+      lookup_hs_code: "Verify HS code",
       check_cepa_duty: "Check CEPA duty & rule of origin",
       origin_optimizer: "Origin Optimizer",
       search_uae_buyers: "Search UAE buyers (live web)",
@@ -116,7 +118,7 @@
           fetch("/data/tariffs.json").then((r) => r.json()),
           fetch("/data/deposits.json").then((r) => r.json())
         ]);
-        return createTradeBridgeTools({ tariffs, deposits, search: searchApi, renderPdf, store });
+        return createTradeBridgeTools({ tariffs, deposits, search: searchApi, renderPdf, store, loadHs6: () => fetch("/data/hs6.json").then((r) => r.json()) });
       }
     });
   </script>

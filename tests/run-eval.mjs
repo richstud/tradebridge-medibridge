@@ -7,6 +7,7 @@ import { CASES } from "./eval-cases.mjs";
 const T = JSON.parse(fs.readFileSync(new URL("../public/data/tariffs.json", import.meta.url)));
 const D = JSON.parse(fs.readFileSync(new URL("../public/data/deposits.json", import.meta.url)));
 const M = JSON.parse(fs.readFileSync(new URL("../public/data/medibridge.json", import.meta.url)));
+const H = JSON.parse(fs.readFileSync(new URL("../public/data/hs6.json", import.meta.url)));
 const AS_OF = "2026-12-28";
 const audit = mb.auditBill(M, "MB-1042", "final");
 
@@ -49,6 +50,16 @@ function check(c) {
       let ok = l?.category === e.cat;
       if (e.overcharge != null) ok = ok && l.overcharge === e.overcharge;
       return { ok, got: `${l?.category}${l?.overcharge ? ` (over ${l.overcharge})` : ""}` };
+    }
+    case "hssearch": {
+      const r = tb.searchHsCodes(H, c.input, 3);
+      const codes = r.results.map((x) => x.hs_code);
+      const ok = e.top ? codes[0] === e.top : codes.includes(e.in3);
+      return { ok, got: codes.join(", ") || "none" };
+    }
+    case "dutyest": {
+      const r = tb.checkCepaDuty(T, c.input, H);
+      return { ok: !!r.estimated === e.estimated && r.duty_saving_percent === e.saving, got: `estimated=${!!r.estimated} saving=${r.duty_saving_percent}` };
     }
     case "estimate": {
       const r = mb.riskAdjustedEstimate(M, c.input);

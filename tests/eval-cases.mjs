@@ -58,4 +58,15 @@ export const CASES = [
   { id: "M09", area: "Bill audit", tool: "audit", input: "F9", expect: { cat: "outside_package_needs_approval+rate_or_quantity_dispute", overcharge: 20 } },
   { id: "M10", area: "Bill audit", tool: "audit", input: "F10", expect: { cat: "not_in_package_no_basis" } },
   { id: "M11", area: "Cost estimate", tool: "estimate", input: "MB-1042", expect: { p90_above_cap: true } },
+  // Full HS search (top result must match)
+  { id: "S01", area: "HS search (full list)", tool: "hssearch", input: "chilli powder", expect: { top: "090422" } },
+  { id: "S02", area: "HS search (full list)", tool: "hssearch", input: "dried red chilli", expect: { top: "090421" } },
+  { id: "S03", area: "HS search (full list)", tool: "hssearch", input: "haldi powder", expect: { top: "091030" } },
+  { id: "S04", area: "HS search (full list)", tool: "hssearch", input: "jeera", expect: { in3: "090931" } },
+  { id: "S05", area: "HS search (full list)", tool: "hssearch", input: "agarbatti incense sticks", expect: { top: "330741" } },
+  { id: "S06", area: "HS search (full list)", tool: "hssearch", input: "basmati rice", expect: { top: "100630" } },
+  { id: "S07", area: "HS search (full list)", tool: "hssearch", input: "ghee", expect: { top: "040590" } },
+  { id: "S08", area: "HS search (full list)", tool: "hssearch", input: "cotton bed linen printed", expect: { top: "630221" } },
+  { id: "S09", area: "HS search (full list)", tool: "hssearch", input: "hand knotted wool carpet", expect: { top: "570110" } },
+  { id: "S10", area: "HS search (full list)", tool: "dutyest", input: "090422", expect: { estimated: true, saving: 5 } },
 ];

@@ -42,7 +42,10 @@ B) DEPOSITBACK (Dubai re-export): review import-for-re-export deposits, find dea
 
 Rules:
 - Use tools for every fact about tariffs, rules of origin, deposits, deadlines and buyers. Never invent a duty rate, HS code, rule, company or deadline.
-- If the HS code match has confidence below 0.75, or a required input is missing, call ask_user before continuing.
+- Finding the HS code: the owner usually does NOT know it, so find it yourself. Call classify_product first. If it has no confident match, call search_hs_codes with precise terms (technical or botanical names, material, form such as whole/ground/dried), choose the best subheading using your knowledge, and verify it with lookup_hs_code.
+- Only ask the owner about facts they know about their product (whole or powder, material, what it is used for). Never ask the owner to type an HS code. Show the code you chose with its official description and ask them to confirm it in one click.
+- If a required product fact is missing, call ask_user before continuing.
+- If check_cepa_duty returns estimated=true, say clearly that the duty is estimated with the general rule and must be confirmed in the official CEPA schedule.
 - Before any outward action (sending outreach, sharing documents, submitting a refund claim), call request_human_approval and wait. If rejected, do not do it; explain the alternative.
 - Tool data marked "simulated" or "verify" must be disclosed to the user in your final answer.
 - Run buyer_safety_check on every buyer you recommend. Never recommend a buyer flagged high risk.
@@ -58,6 +61,24 @@ const TRADEBRIDGE_TOOLS = [
       type: "object",
       properties: { description: { type: "string" } },
       required: ["description"],
+    },
+  },
+  {
+    name: "search_hs_codes",
+    description: "Search the full HS nomenclature (5,613 six-digit subheadings) by product words. Understands common Indian trade names (mirch, haldi, jeera, agarbatti, ghee). Returns official descriptions.",
+    input_schema: {
+      type: "object",
+      properties: { query: { type: "string", description: "Product words, e.g. 'capsicum dried crushed ground' or 'cotton bed linen printed'" } },
+      required: ["query"],
+    },
+  },
+  {
+    name: "lookup_hs_code",
+    description: "Check that a 6-digit HS code exists and get its official description.",
+    input_schema: {
+      type: "object",
+      properties: { hs_code: { type: "string" } },
+      required: ["hs_code"],
     },
   },
   {

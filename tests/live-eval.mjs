@@ -51,7 +51,7 @@ const SCENARIOS = [
 async function runScenario(s) {
   const store = { asOf: "2026-12-28" };
   const tools = s.agent === "tradebridge"
-    ? createTradeBridgeTools({ tariffs, deposits, search, renderPdf: null, store })
+    ? createTradeBridgeTools({ tariffs, deposits, search, renderPdf: null, store, loadHs6: async () => read("../public/data/hs6.json") })
     : createMediBridgeTools({ data: medi, renderPdf: null, store });
   const messages = [{ role: "user", content: s.goal }];
   const used = [];
