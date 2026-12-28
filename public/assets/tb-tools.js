@@ -6,22 +6,33 @@ const FREE_EMAIL = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "aol
 
 export const normHs = (hs) => String(hs || "").replace(/\D/g, "").slice(0, 6);
 
+// Descriptive words that appear across many products. They count for less than
+// product names, so "embroidered cushion covers" is not mistaken for a kurta.
+// Craft and place names (chikan, Moradabad, Kanpur) say where goods are made, not what they are.
+// (Found in testing: cases C10 and C15 — see tests/TESTING_LOG.md.)
+const WEAK_WORDS = new Set([
+  "cotton", "women", "embroidered", "printed", "metal", "household", "powder", "handicraft", "decor", "ornament", "grain", "milled", "garment", "ethnic wear", "home textile", "spice",
+  "chikan", "chikankari", "moradabad", "kanpur", "agra", "jaipuri", "block print",
+]);
+
 export function classifyProduct(tariffs, description) {
   const text = ` ${String(description || "").toLowerCase()} `;
   const scored = tariffs.lines
     .map((l) => {
       const hits = l.keywords.filter((k) => text.includes(k.toLowerCase()));
-      return { line: l, hits };
+      const strong = hits.filter((h) => !WEAK_WORDS.has(h)).length;
+      const score = strong + (hits.length - strong) * 0.35;
+      return { line: l, hits, strong, score };
     })
     .filter((s) => s.hits.length > 0)
-    .sort((a, b) => b.hits.length - a.hits.length);
+    .sort((a, b) => b.score - a.score);
 
-  const conf = (n) => (n >= 3 ? 0.9 : n === 2 ? 0.78 : 0.55);
-  const top = scored[0]?.hits.length || 0;
-  const tiedAtTop = scored.filter((s) => s.hits.length === top).length > 1;
+  const conf = (s) => (s.strong === 0 ? 0.45 : s.score >= 2 ? 0.9 : 0.8);
+  const top = scored[0]?.score || 0;
+  const tiedAtTop = scored.filter((s) => Math.abs(s.score - top) < 0.01).length > 1;
   const candidates = scored.slice(0, 3).map((s) => {
-    let c = conf(s.hits.length);
-    if (tiedAtTop && s.hits.length === top) c -= 0.15; // ambiguous between equal matches
+    let c = conf(s);
+    if (tiedAtTop && Math.abs(s.score - top) < 0.01) c -= 0.15; // ambiguous between equal matches
     return {
       hs_code: s.line.hs_code,
       description: s.line.description,
