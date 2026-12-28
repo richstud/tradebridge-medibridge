@@ -87,6 +87,12 @@ textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 
 .step-result { border-left-color: var(--ok); }
 .step-result .step-dot { background: var(--ok); }
 .step-error { border-left-color: var(--bad); background: var(--bad-bg); }
+.step-followup { border: 2px solid var(--accent); background: var(--accent-2); }
+.step-followup .step-dot { background: var(--accent); }
+.step-followup textarea { min-height: 80px; margin-top: 6px; }
+.preset-group { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 12px 0 6px; }
+.preset-group:first-child { margin-top: 0; }
+.preset.deposit { border-left: 4px solid #6b5bd2; }
 .answered { font-size: 13px; }
 .step-body { overflow-wrap: anywhere; }
 .step .note { min-height: 60px; margin-top: 6px; }

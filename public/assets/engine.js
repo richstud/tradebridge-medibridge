@@ -152,13 +152,43 @@ export function createRunner({ agent, tools, labels = {}, formatters = {}, els, 
 
   async function run(goal) {
     if (state.running) return;
-    Object.assign(state, { running: true, events: [], cost: 0, turns: 0, tokensIn: 0, tokensOut: 0, started: Date.now(), runId: `${agent}-${Date.now().toString(36)}` });
+    Object.assign(state, { events: [], cost: 0, turns: 0, tokensIn: 0, tokensOut: 0, started: Date.now(), runId: `${agent}-${Date.now().toString(36)}`, messages: [] });
     els.timeline.innerHTML = "";
-    els.runBtn && (els.runBtn.disabled = true);
     log("goal", { goal });
     card("goal", "Task", `<p>${esc(goal)}</p>`);
-    const messages = [{ role: "user", content: goal }];
+    state.messages.push({ role: "user", content: goal });
+    await loop();
+  }
+
+  // After an answer, the user can reply and the same conversation continues.
+  function followUp() {
+    const el = card("followup", "Continue this task", `
+      <p class="muted">Reply to the agent — answer its questions, give the details it asked for, or ask for the next step.</p>
+      <textarea class="reply" placeholder="Type your reply…"></textarea>
+      <div class="row wrap">
+        <button class="btn send">Send reply</button>
+        ${(els.followUpOptions || []).map((o) => `<button class="btn ghost quick">${esc(o)}</button>`).join("")}
+      </div>`);
+    const ta = el.querySelector(".reply");
+    const go = (text) => {
+      if (!text.trim() || state.running) return;
+      el.remove();
+      log("user_reply", { text });
+      card("goal", "You", `<p>${esc(text)}</p>`);
+      state.messages.push({ role: "user", content: text });
+      loop();
+    };
+    el.querySelector(".send").onclick = () => go(ta.value);
+    el.querySelectorAll(".quick").forEach((b) => (b.onclick = () => go(b.textContent)));
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) go(ta.value); });
+  }
+
+  async function loop() {
+    state.running = true;
+    els.runBtn && (els.runBtn.disabled = true);
+    const messages = state.messages;
     const MAX_TURNS = 25;
+    let finished = false;
 
     try {
       for (let turn = 0; turn < MAX_TURNS; turn++) {
@@ -184,7 +214,7 @@ export function createRunner({ agent, tools, labels = {}, formatters = {}, els, 
           log("agent_message", { text: texts });
           card(uses.length ? "note" : "result", uses.length ? "Agent" : "Result", md(texts));
         }
-        if (res.stop_reason !== "tool_use" || !uses.length) break;
+        if (res.stop_reason !== "tool_use" || !uses.length) { finished = true; break; }
 
         const results = [];
         for (const u of uses) {
@@ -229,6 +259,7 @@ export function createRunner({ agent, tools, labels = {}, formatters = {}, els, 
       els.runBtn && (els.runBtn.disabled = false);
       metrics();
       saveLog();
+      if (finished && messages.length < 56) followUp();
     }
   }
 

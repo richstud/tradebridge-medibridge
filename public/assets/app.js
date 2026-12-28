@@ -1,20 +1,34 @@
 // Shared page setup for both agents.
 import { createRunner, accessGate, resetCode, md } from "./engine.js";
 
-export function mountAgentPage({ agent, presets, buildTools, labels, formatters, renderSide }) {
+export function mountAgentPage({ agent, presets, buildTools, labels, formatters, renderSide, followUpOptions = [] }) {
   const $ = (id) => document.getElementById(id);
   const store = { asOf: null };
-  const els = { timeline: $("timeline"), runBtn: $("run"), onAuthError: () => { resetCode(); accessGate(() => {}); } };
+  const els = { timeline: $("timeline"), runBtn: $("run"), followUpOptions, onAuthError: () => { resetCode(); accessGate(() => {}); } };
 
   // Presets
   const presetBox = $("presets");
+  let lastGroup = null;
   presets.forEach((p) => {
+    if (p.group && p.group !== lastGroup) {
+      const h = document.createElement("div");
+      h.className = "preset-group";
+      h.textContent = p.group;
+      presetBox.appendChild(h);
+      lastGroup = p.group;
+    }
     const b = document.createElement("button");
-    b.className = "preset";
+    b.className = `preset ${p.cls || ""}`;
+    if (p.id) b.dataset.task = p.id;
     b.innerHTML = `<strong>${p.title}</strong><span>${p.hint}</span>`;
     b.onclick = () => { $("goal").value = p.goal; $("goal").focus(); };
     presetBox.appendChild(b);
   });
+
+  // Deep link: ?task=<preset id> fills the goal
+  const wanted = new URLSearchParams(location.search).get("task");
+  const pre = presets.find((p) => p.id && p.id === wanted);
+  if (pre) $("goal").value = pre.goal;
 
   let runner;
   const refreshSide = () => renderSide?.(store, $("side-docs"));

@@ -104,6 +104,7 @@
       presets,
       labels,
       formatters: MB_FORMAT,
+      followUpOptions: ["Explain this to the family in Arabic", "Draft the billing clarification letter", "What should we do next?"],
       renderSide,
       buildTools: async (store) => {
         const data = await fetch("/data/medibridge.json").then((r) => r.json());

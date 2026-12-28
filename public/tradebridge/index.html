@@ -10,7 +10,7 @@
 <body>
   <header class="topbar">
     <div class="brand"><div class="logo">TB</div><div><h1>TradeBridge AI</h1><p class="tag">From Indian factory to Dubai re-export, without losing a dirham.</p></div></div>
-    <nav><a href="/">Home</a><a href="/medibridge/">MediBridge</a></nav>
+    <nav><a href="/tradebridge/?task=export">Export</a><a href="/tradebridge/?task=depositback">DepositBack</a><a href="/medibridge/">MediBridge</a></nav>
   </header>
   <div class="banner">Prototype. Tariff data is marked <b>verify</b>; DepositBack uses <b>simulated</b> bills of entry. Emails, documents and claims are drafts — nothing is sent or filed without your approval.</div>
 
@@ -65,19 +65,34 @@
 
     const presets = [
       {
-        title: "Export: chikankari kurtas to the UAE",
-        hint: "Duty check, Origin Optimizer, safe buyers, documents",
-        goal: "I am Lucknow Chikan Crafts, a small manufacturer in Lucknow. I make chikankari embroidered cotton kurtas for women, about 500 pieces a month. One shipment is worth about INR 10,00,000 FOB. My inputs per shipment: cotton fabric imported from China INR 6,50,000 (heading 5208), embroidery thread from India INR 60,000, buttons from China INR 30,000. Can I sell to the UAE duty-free under CEPA? If not, what should I change? Then find 3 safe UAE buyers and prepare documents for a trial order of 200 kurtas at USD 18 each, FOB Nhava Sheva."
+        id: "export", group: "Export from India to the UAE",
+        title: "Chikankari kurtas: full export flow",
+        hint: "HS code, CEPA duty, Origin Optimizer, safe buyers, documents",
+        goal: "I am Lucknow Chikan Crafts, a small manufacturer in Lucknow. I make chikankari embroidered cotton kurtas for women, about 500 pieces a month. One shipment is worth about INR 10,00,000 FOB. My inputs per shipment: cotton fabric imported from China INR 6,50,000 (heading 5208), embroidery thread from India INR 60,000, buttons from China INR 30,000. Can I sell to the UAE duty-free under CEPA? If not, what should I change? Then find 3 safe UAE buyers in Dubai and prepare documents for a trial order of 200 kurtas at USD 18 each, FOB Nhava Sheva."
       },
       {
-        title: "DepositBack: review my re-export deposits",
+        id: "chilli", group: "Export from India to the UAE",
+        title: "Red chilli powder: duty and origin",
+        hint: "Finds the HS code itself from 5,613 codes",
+        goal: "I am a small spice maker in Guntur. I sell red chilli powder. One shipment is about INR 8,00,000 FOB: Indian chillies INR 5,20,000, packaging pouches made in India INR 60,000, labour and processing in India. Can I sell to the UAE duty-free under CEPA, and how much will my buyer save? Then find 3 safe buyers in Dubai."
+      },
+      {
+        id: "brass", group: "Export from India to the UAE",
+        title: "Quick check: brass items",
+        hint: "Shows the agent asking when it is unsure",
+        goal: "I export brass items from Moradabad. What duty will my UAE buyer pay, and do I need a certificate of origin?"
+      },
+      {
+        id: "depositback", group: "DepositBack — Dubai re-export deposits", cls: "deposit",
+        title: "Review all my re-export deposits",
         hint: "Money at risk, missing proof of exit, refund claims",
         goal: "I am Al Noor General Trading in Dubai. Review all my import-for-re-export deposits. Tell me how much money is at risk and why, request any missing proof of exit from whoever must supply it, and prepare refund claims for anything that is ready."
       },
       {
-        title: "Quick check: brass decor items",
-        hint: "Shows the agent asking when it is unsure",
-        goal: "I export brass items from Moradabad. What duty will my UAE buyer pay, and do I need a certificate of origin?"
+        id: "depositback-urgent", group: "DepositBack — Dubai re-export deposits", cls: "deposit",
+        title: "What needs action this week?",
+        hint: "Only the urgent deadlines",
+        goal: "I am Al Noor General Trading in Dubai. Which of my re-export deposits need action in the next 14 days, and what exactly should I do for each? Keep it short."
       }
     ];
 
@@ -112,6 +127,7 @@
       presets,
       labels,
       formatters: TB_FORMAT,
+      followUpOptions: ["Find and screen UAE buyers", "Prepare export documents", "Review my DepositBack deposits"],
       renderSide,
       buildTools: async (store) => {
         const [tariffs, deposits] = await Promise.all([

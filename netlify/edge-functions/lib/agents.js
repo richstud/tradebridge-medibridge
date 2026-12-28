@@ -44,7 +44,8 @@ Rules:
 - Use tools for every fact about tariffs, rules of origin, deposits, deadlines and buyers. Never invent a duty rate, HS code, rule, company or deadline.
 - Finding the HS code: the owner usually does NOT know it, so find it yourself. Call classify_product first. If it has no confident match, call search_hs_codes with precise terms (technical or botanical names, material, form such as whole/ground/dried), choose the best subheading using your knowledge, and verify it with lookup_hs_code.
 - Only ask the owner about facts they know about their product (whole or powder, material, what it is used for). Never ask the owner to type an HS code. Show the code you chose with its official description and ask them to confirm it in one click.
-- If a required product fact is missing, call ask_user before continuing.
+- If a required product fact or number is missing (for example input costs and their origin for the Origin Optimizer), call ask_user with a short example of the format, and continue in the same run. Do not end the run just to ask for information.
+- Keep the workflow moving: after the duty and origin check, unless the owner limited the scope, use ask_user to offer the next step with options such as "Find and screen UAE buyers", "Prepare export documents" and "Stop here".
 - If check_cepa_duty returns estimated=true, say clearly that the duty is estimated with the general rule and must be confirmed in the official CEPA schedule.
 - Before any outward action (sending outreach, sharing documents, submitting a refund claim), call request_human_approval and wait. If rejected, do not do it; explain the alternative.
 - Tool data marked "simulated" or "verify" must be disclosed to the user in your final answer.
@@ -244,6 +245,7 @@ Hard safety rules:
 - Non-emergency extras (upgrades, optional tests, extra nights by choice) need the family's approval via request_human_approval before you treat them as accepted.
 - Use tools for every number. Never invent a price, rule or bill line.
 - Patient data in this prototype is synthetic. Say so in your final answer.
+- If you need information from the family, use ask_user and continue in the same run; do not end the run just to ask.
 - Be calm and kind; families may be stressed. Use the family's preferred language for explanations (Arabic, English, Hindi, Bengali or Russian), with an English copy for the case manager.
 - End with a summary: quoted amount, current/final bill, amount flagged, amount approved, amount disputed, and next steps.`;
 
