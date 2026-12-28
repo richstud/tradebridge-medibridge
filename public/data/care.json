@@ -1,0 +1,1619 @@
+{
+ "_meta": {
+  "title": "MediBridge care-planner sample data",
+  "status": "simulated",
+  "notes": "Fictional hospitals and partners with illustrative prices for demonstration. Flights and visa fees are estimates; confirm before booking. Not medical advice; treatment must be recommended by the patient's own doctor.",
+  "base_currency": "USD",
+  "service_fee": "Paid by partner hospitals (no fee to the patient) — prototype assumption"
+ },
+ "countries": {
+  "IN": {
+   "name": "India",
+   "currency": "INR"
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "currency": "GBP"
+  },
+  "US": {
+   "name": "United States",
+   "currency": "USD"
+  },
+  "AU": {
+   "name": "Australia",
+   "currency": "AUD"
+  },
+  "AE": {
+   "name": "United Arab Emirates",
+   "currency": "AED"
+  },
+  "FR": {
+   "name": "France",
+   "currency": "EUR"
+  }
+ },
+ "procedures": {
+  "knee_replacement": {
+   "name": "Knee replacement (one knee)",
+   "nights": 5,
+   "recovery_days": 10,
+   "physio": 6
+  },
+  "hip_replacement": {
+   "name": "Hip replacement",
+   "nights": 5,
+   "recovery_days": 10,
+   "physio": 6
+  },
+  "heart_bypass": {
+   "name": "Heart bypass surgery (CABG)",
+   "nights": 8,
+   "recovery_days": 14,
+   "physio": 8
+  },
+  "kidney_transplant": {
+   "name": "Kidney transplant (living related donor)",
+   "nights": 14,
+   "recovery_days": 30,
+   "physio": 4,
+   "compliance": "Living related donor only, with the legal approvals required by the destination country (for example an authorisation committee). MediBridge never arranges or pays donors.",
+   "donor_travels": true
+  },
+  "spinal_fusion": {
+   "name": "Spinal fusion (one level)",
+   "nights": 5,
+   "recovery_days": 10,
+   "physio": 6
+  },
+  "ivf_cycle": {
+   "name": "IVF (one cycle)",
+   "nights": 0,
+   "recovery_days": 14,
+   "physio": 0
+  },
+  "cataract": {
+   "name": "Cataract surgery (one eye)",
+   "nights": 0,
+   "recovery_days": 3,
+   "physio": 0
+  }
+ },
+ "hospitals": [
+  {
+   "id": "IN-1",
+   "name": "Sahyadri Care Institute",
+   "country": "IN",
+   "city": "Mumbai",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Hindi",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 5580,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 6070,
+     "wait_weeks": 1
+    },
+    "heart_bypass": {
+     "package_usd": 6200,
+     "wait_weeks": 4
+    },
+    "kidney_transplant": {
+     "package_usd": 12860,
+     "wait_weeks": 4
+    },
+    "spinal_fusion": {
+     "package_usd": 6190,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 2700,
+     "wait_weeks": 1
+    },
+    "cataract": {
+     "package_usd": 960,
+     "wait_weeks": 1
+    }
+   }
+  },
+  {
+   "id": "IN-2",
+   "name": "Ganga Valley Hospital",
+   "country": "IN",
+   "city": "Delhi",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Hindi",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 5950,
+     "wait_weeks": 4
+    },
+    "hip_replacement": {
+     "package_usd": 6580,
+     "wait_weeks": 4
+    },
+    "heart_bypass": {
+     "package_usd": 6750,
+     "wait_weeks": 2
+    },
+    "spinal_fusion": {
+     "package_usd": 7260,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 3230,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 1060,
+     "wait_weeks": 1
+    }
+   }
+  },
+  {
+   "id": "IN-3",
+   "name": "Coromandel Heart & Joint Centre",
+   "country": "IN",
+   "city": "Chennai",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Hindi",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 6930,
+     "wait_weeks": 1
+    },
+    "hip_replacement": {
+     "package_usd": 7060,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 7280,
+     "wait_weeks": 2
+    },
+    "kidney_transplant": {
+     "package_usd": 15590,
+     "wait_weeks": 4
+    },
+    "spinal_fusion": {
+     "package_usd": 7300,
+     "wait_weeks": 6
+    },
+    "ivf_cycle": {
+     "package_usd": 3060,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 1110,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "IN-4",
+   "name": "Deccan Medical City",
+   "country": "IN",
+   "city": "Bengaluru",
+   "accreditation": "National accreditation (sample)",
+   "languages": [
+    "English",
+    "Hindi",
+    "Arabic interpreter"
+   ],
+   "international_desk": false,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 6830,
+     "wait_weeks": 4
+    },
+    "hip_replacement": {
+     "package_usd": 7710,
+     "wait_weeks": 4
+    },
+    "heart_bypass": {
+     "package_usd": 7530,
+     "wait_weeks": 2
+    },
+    "spinal_fusion": {
+     "package_usd": 8020,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 1170,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "IN-5",
+   "name": "Indus Multispeciality Hospital",
+   "country": "IN",
+   "city": "Hyderabad",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Hindi",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 7630,
+     "wait_weeks": 3
+    },
+    "hip_replacement": {
+     "package_usd": 8100,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 9210,
+     "wait_weeks": 6
+    },
+    "kidney_transplant": {
+     "package_usd": 19010,
+     "wait_weeks": 1
+    },
+    "spinal_fusion": {
+     "package_usd": 8940,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 3770,
+     "wait_weeks": 2
+    },
+    "cataract": {
+     "package_usd": 1340,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "GB-1",
+   "name": "Thames Private Clinic",
+   "country": "GB",
+   "city": "London",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 15630,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 14990,
+     "wait_weeks": 8
+    },
+    "heart_bypass": {
+     "package_usd": 25160,
+     "wait_weeks": 6
+    },
+    "kidney_transplant": {
+     "package_usd": 41860,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 21760,
+     "wait_weeks": 12
+    },
+    "ivf_cycle": {
+     "package_usd": 6210,
+     "wait_weeks": 10
+    },
+    "cataract": {
+     "package_usd": 3110,
+     "wait_weeks": 6
+    }
+   }
+  },
+  {
+   "id": "GB-2",
+   "name": "Northern Lights Hospital",
+   "country": "GB",
+   "city": "Manchester",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 16250,
+     "wait_weeks": 6
+    },
+    "hip_replacement": {
+     "package_usd": 17330,
+     "wait_weeks": 10
+    },
+    "heart_bypass": {
+     "package_usd": 29680,
+     "wait_weeks": 2
+    },
+    "spinal_fusion": {
+     "package_usd": 24880,
+     "wait_weeks": 6
+    },
+    "ivf_cycle": {
+     "package_usd": 7100,
+     "wait_weeks": 12
+    },
+    "cataract": {
+     "package_usd": 3120,
+     "wait_weeks": 12
+    }
+   }
+  },
+  {
+   "id": "GB-3",
+   "name": "Midlands Surgical Centre",
+   "country": "GB",
+   "city": "Birmingham",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 17990,
+     "wait_weeks": 12
+    },
+    "hip_replacement": {
+     "package_usd": 18200,
+     "wait_weeks": 12
+    },
+    "heart_bypass": {
+     "package_usd": 31350,
+     "wait_weeks": 6
+    },
+    "kidney_transplant": {
+     "package_usd": 51520,
+     "wait_weeks": 12
+    },
+    "spinal_fusion": {
+     "package_usd": 24460,
+     "wait_weeks": 8
+    },
+    "ivf_cycle": {
+     "package_usd": 7350,
+     "wait_weeks": 10
+    },
+    "cataract": {
+     "package_usd": 3310,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "GB-4",
+   "name": "Pennine Health Hospital",
+   "country": "GB",
+   "city": "Leeds",
+   "accreditation": "National accreditation (sample)",
+   "languages": [
+    "English",
+    "Arabic interpreter"
+   ],
+   "international_desk": false,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 17990,
+     "wait_weeks": 6
+    },
+    "hip_replacement": {
+     "package_usd": 18260,
+     "wait_weeks": 4
+    },
+    "heart_bypass": {
+     "package_usd": 31640,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 25180,
+     "wait_weeks": 8
+    },
+    "cataract": {
+     "package_usd": 3690,
+     "wait_weeks": 6
+    }
+   }
+  },
+  {
+   "id": "GB-5",
+   "name": "Clyde Specialist Hospital",
+   "country": "GB",
+   "city": "Glasgow",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Arabic interpreter"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 21760,
+     "wait_weeks": 8
+    },
+    "hip_replacement": {
+     "package_usd": 22320,
+     "wait_weeks": 6
+    },
+    "heart_bypass": {
+     "package_usd": 36420,
+     "wait_weeks": 6
+    },
+    "kidney_transplant": {
+     "package_usd": 60510,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 31390,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 8330,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 3980,
+     "wait_weeks": 4
+    }
+   }
+  },
+  {
+   "id": "US-1",
+   "name": "Hudson Valley Medical Center",
+   "country": "US",
+   "city": "New York",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 34440,
+     "wait_weeks": 10
+    },
+    "hip_replacement": {
+     "package_usd": 33630,
+     "wait_weeks": 6
+    },
+    "heart_bypass": {
+     "package_usd": 81890,
+     "wait_weeks": 8
+    },
+    "kidney_transplant": {
+     "package_usd": 265280,
+     "wait_weeks": 10
+    },
+    "spinal_fusion": {
+     "package_usd": 75490,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 14460,
+     "wait_weeks": 10
+    },
+    "cataract": {
+     "package_usd": 4680,
+     "wait_weeks": 12
+    }
+   }
+  },
+  {
+   "id": "US-2",
+   "name": "Gulf Coast Surgical Hospital",
+   "country": "US",
+   "city": "Houston",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 40880,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 37770,
+     "wait_weeks": 12
+    },
+    "heart_bypass": {
+     "package_usd": 98960,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 79600,
+     "wait_weeks": 8
+    },
+    "ivf_cycle": {
+     "package_usd": 14360,
+     "wait_weeks": 12
+    },
+    "cataract": {
+     "package_usd": 4680,
+     "wait_weeks": 4
+    }
+   }
+  },
+  {
+   "id": "US-3",
+   "name": "Lakeshore University Clinic",
+   "country": "US",
+   "city": "Chicago",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 39460,
+     "wait_weeks": 4
+    },
+    "hip_replacement": {
+     "package_usd": 39670,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 97760,
+     "wait_weeks": 2
+    },
+    "kidney_transplant": {
+     "package_usd": 283300,
+     "wait_weeks": 10
+    },
+    "spinal_fusion": {
+     "package_usd": 80850,
+     "wait_weeks": 2
+    },
+    "ivf_cycle": {
+     "package_usd": 17010,
+     "wait_weeks": 10
+    },
+    "cataract": {
+     "package_usd": 4670,
+     "wait_weeks": 4
+    }
+   }
+  },
+  {
+   "id": "US-4",
+   "name": "Charles River Specialty Hospital",
+   "country": "US",
+   "city": "Boston",
+   "accreditation": "National accreditation (sample)",
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "international_desk": false,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 45660,
+     "wait_weeks": 4
+    },
+    "hip_replacement": {
+     "package_usd": 43610,
+     "wait_weeks": 6
+    },
+    "heart_bypass": {
+     "package_usd": 108530,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 86150,
+     "wait_weeks": 8
+    },
+    "cataract": {
+     "package_usd": 5720,
+     "wait_weeks": 8
+    }
+   }
+  },
+  {
+   "id": "US-5",
+   "name": "Desert Sun Medical Center",
+   "country": "US",
+   "city": "Phoenix",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 49420,
+     "wait_weeks": 6
+    },
+    "hip_replacement": {
+     "package_usd": 44460,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 122120,
+     "wait_weeks": 12
+    },
+    "kidney_transplant": {
+     "package_usd": 342340,
+     "wait_weeks": 12
+    },
+    "spinal_fusion": {
+     "package_usd": 95550,
+     "wait_weeks": 2
+    },
+    "ivf_cycle": {
+     "package_usd": 18100,
+     "wait_weeks": 10
+    },
+    "cataract": {
+     "package_usd": 5790,
+     "wait_weeks": 12
+    }
+   }
+  },
+  {
+   "id": "AU-1",
+   "name": "Harbourside Private Hospital",
+   "country": "AU",
+   "city": "Sydney",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 23020,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 24620,
+     "wait_weeks": 6
+    },
+    "heart_bypass": {
+     "package_usd": 44130,
+     "wait_weeks": 2
+    },
+    "kidney_transplant": {
+     "package_usd": 90420,
+     "wait_weeks": 6
+    },
+    "spinal_fusion": {
+     "package_usd": 37060,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 7330,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 3270,
+     "wait_weeks": 10
+    }
+   }
+  },
+  {
+   "id": "AU-2",
+   "name": "Yarra Specialist Centre",
+   "country": "AU",
+   "city": "Melbourne",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 24110,
+     "wait_weeks": 4
+    },
+    "hip_replacement": {
+     "package_usd": 26060,
+     "wait_weeks": 4
+    },
+    "heart_bypass": {
+     "package_usd": 46560,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 41240,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 7740,
+     "wait_weeks": 8
+    },
+    "cataract": {
+     "package_usd": 3440,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "AU-3",
+   "name": "Sunshine Coast Medical",
+   "country": "AU",
+   "city": "Brisbane",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 27780,
+     "wait_weeks": 6
+    },
+    "hip_replacement": {
+     "package_usd": 26900,
+     "wait_weeks": 4
+    },
+    "heart_bypass": {
+     "package_usd": 48270,
+     "wait_weeks": 6
+    },
+    "kidney_transplant": {
+     "package_usd": 99260,
+     "wait_weeks": 12
+    },
+    "spinal_fusion": {
+     "package_usd": 44870,
+     "wait_weeks": 6
+    },
+    "ivf_cycle": {
+     "package_usd": 8000,
+     "wait_weeks": 2
+    },
+    "cataract": {
+     "package_usd": 3560,
+     "wait_weeks": 4
+    }
+   }
+  },
+  {
+   "id": "AU-4",
+   "name": "Swan River Hospital",
+   "country": "AU",
+   "city": "Perth",
+   "accreditation": "National accreditation (sample)",
+   "languages": [
+    "English"
+   ],
+   "international_desk": false,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 27190,
+     "wait_weeks": 8
+    },
+    "hip_replacement": {
+     "package_usd": 29390,
+     "wait_weeks": 10
+    },
+    "heart_bypass": {
+     "package_usd": 52690,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 47510,
+     "wait_weeks": 6
+    },
+    "cataract": {
+     "package_usd": 4130,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "AU-5",
+   "name": "Torrens Surgical Clinic",
+   "country": "AU",
+   "city": "Adelaide",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 32120,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 33690,
+     "wait_weeks": 12
+    },
+    "heart_bypass": {
+     "package_usd": 57400,
+     "wait_weeks": 8
+    },
+    "kidney_transplant": {
+     "package_usd": 124430,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 51570,
+     "wait_weeks": 6
+    },
+    "ivf_cycle": {
+     "package_usd": 9450,
+     "wait_weeks": 12
+    },
+    "cataract": {
+     "package_usd": 4300,
+     "wait_weeks": 8
+    }
+   }
+  },
+  {
+   "id": "AE-1",
+   "name": "Creek Medical City",
+   "country": "AE",
+   "city": "Dubai",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "Arabic",
+    "English",
+    "Hindi"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 15470,
+     "wait_weeks": 1
+    },
+    "hip_replacement": {
+     "package_usd": 16340,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 23520,
+     "wait_weeks": 1
+    },
+    "kidney_transplant": {
+     "package_usd": 62780,
+     "wait_weeks": 3
+    },
+    "spinal_fusion": {
+     "package_usd": 22940,
+     "wait_weeks": 2
+    },
+    "ivf_cycle": {
+     "package_usd": 5810,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 2540,
+     "wait_weeks": 6
+    }
+   }
+  },
+  {
+   "id": "AE-2",
+   "name": "Corniche Specialty Hospital",
+   "country": "AE",
+   "city": "Abu Dhabi",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "Arabic",
+    "English",
+    "Hindi"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 17140,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 17220,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 22160,
+     "wait_weeks": 6
+    },
+    "spinal_fusion": {
+     "package_usd": 24250,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 6390,
+     "wait_weeks": 2
+    },
+    "cataract": {
+     "package_usd": 2540,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "AE-3",
+   "name": "Marina Care Hospital",
+   "country": "AE",
+   "city": "Dubai",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "Arabic",
+    "English",
+    "Hindi"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 17780,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 16810,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 24280,
+     "wait_weeks": 2
+    },
+    "kidney_transplant": {
+     "package_usd": 77770,
+     "wait_weeks": 2
+    },
+    "spinal_fusion": {
+     "package_usd": 24160,
+     "wait_weeks": 3
+    },
+    "ivf_cycle": {
+     "package_usd": 6800,
+     "wait_weeks": 1
+    },
+    "cataract": {
+     "package_usd": 2850,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "AE-4",
+   "name": "Al Khan Medical Centre",
+   "country": "AE",
+   "city": "Sharjah",
+   "accreditation": "National accreditation (sample)",
+   "languages": [
+    "Arabic",
+    "English",
+    "Hindi"
+   ],
+   "international_desk": false,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 19200,
+     "wait_weeks": 6
+    },
+    "hip_replacement": {
+     "package_usd": 19480,
+     "wait_weeks": 4
+    },
+    "heart_bypass": {
+     "package_usd": 26450,
+     "wait_weeks": 4
+    },
+    "spinal_fusion": {
+     "package_usd": 25370,
+     "wait_weeks": 2
+    },
+    "cataract": {
+     "package_usd": 2900,
+     "wait_weeks": 1
+    }
+   }
+  },
+  {
+   "id": "AE-5",
+   "name": "Saadiyat Health Institute",
+   "country": "AE",
+   "city": "Abu Dhabi",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "Arabic",
+    "English",
+    "Hindi"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 21110,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 21560,
+     "wait_weeks": 2
+    },
+    "heart_bypass": {
+     "package_usd": 28150,
+     "wait_weeks": 3
+    },
+    "kidney_transplant": {
+     "package_usd": 89980,
+     "wait_weeks": 1
+    },
+    "spinal_fusion": {
+     "package_usd": 29730,
+     "wait_weeks": 2
+    },
+    "ivf_cycle": {
+     "package_usd": 7870,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 3210,
+     "wait_weeks": 1
+    }
+   }
+  },
+  {
+   "id": "FR-1",
+   "name": "Clinique Seine Rive Gauche",
+   "country": "FR",
+   "city": "Paris",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "French",
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 15300,
+     "wait_weeks": 2
+    },
+    "hip_replacement": {
+     "package_usd": 14430,
+     "wait_weeks": 6
+    },
+    "heart_bypass": {
+     "package_usd": 24710,
+     "wait_weeks": 2
+    },
+    "kidney_transplant": {
+     "package_usd": 66070,
+     "wait_weeks": 10
+    },
+    "spinal_fusion": {
+     "package_usd": 20550,
+     "wait_weeks": 2
+    },
+    "ivf_cycle": {
+     "package_usd": 4800,
+     "wait_weeks": 10
+    },
+    "cataract": {
+     "package_usd": 2350,
+     "wait_weeks": 10
+    }
+   }
+  },
+  {
+   "id": "FR-2",
+   "name": "Hôpital Privé Rhône-Alpes",
+   "country": "FR",
+   "city": "Lyon",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "French",
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 15700,
+     "wait_weeks": 12
+    },
+    "hip_replacement": {
+     "package_usd": 15650,
+     "wait_weeks": 10
+    },
+    "heart_bypass": {
+     "package_usd": 28630,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 23780,
+     "wait_weeks": 4
+    },
+    "ivf_cycle": {
+     "package_usd": 5370,
+     "wait_weeks": 6
+    },
+    "cataract": {
+     "package_usd": 2520,
+     "wait_weeks": 4
+    }
+   }
+  },
+  {
+   "id": "FR-3",
+   "name": "Clinique Méditerranée",
+   "country": "FR",
+   "city": "Marseille",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "French",
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 17290,
+     "wait_weeks": 4
+    },
+    "hip_replacement": {
+     "package_usd": 16800,
+     "wait_weeks": 8
+    },
+    "heart_bypass": {
+     "package_usd": 29760,
+     "wait_weeks": 2
+    },
+    "kidney_transplant": {
+     "package_usd": 76800,
+     "wait_weeks": 8
+    },
+    "spinal_fusion": {
+     "package_usd": 23510,
+     "wait_weeks": 12
+    },
+    "ivf_cycle": {
+     "package_usd": 5350,
+     "wait_weeks": 2
+    },
+    "cataract": {
+     "package_usd": 2640,
+     "wait_weeks": 4
+    }
+   }
+  },
+  {
+   "id": "FR-4",
+   "name": "Centre Médical Flandres",
+   "country": "FR",
+   "city": "Lille",
+   "accreditation": "National accreditation (sample)",
+   "languages": [
+    "French",
+    "English"
+   ],
+   "international_desk": false,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 18740,
+     "wait_weeks": 12
+    },
+    "hip_replacement": {
+     "package_usd": 18600,
+     "wait_weeks": 4
+    },
+    "heart_bypass": {
+     "package_usd": 30990,
+     "wait_weeks": 4
+    },
+    "spinal_fusion": {
+     "package_usd": 28500,
+     "wait_weeks": 4
+    },
+    "cataract": {
+     "package_usd": 2770,
+     "wait_weeks": 2
+    }
+   }
+  },
+  {
+   "id": "FR-5",
+   "name": "Clinique Côte d'Azur",
+   "country": "FR",
+   "city": "Nice",
+   "accreditation": "International accreditation (sample)",
+   "languages": [
+    "French",
+    "English"
+   ],
+   "international_desk": true,
+   "offers": {
+    "knee_replacement": {
+     "package_usd": 19190,
+     "wait_weeks": 8
+    },
+    "hip_replacement": {
+     "package_usd": 19110,
+     "wait_weeks": 12
+    },
+    "heart_bypass": {
+     "package_usd": 37050,
+     "wait_weeks": 4
+    },
+    "kidney_transplant": {
+     "package_usd": 91060,
+     "wait_weeks": 10
+    },
+    "spinal_fusion": {
+     "package_usd": 29100,
+     "wait_weeks": 8
+    },
+    "ivf_cycle": {
+     "package_usd": 6210,
+     "wait_weeks": 6
+    },
+    "cataract": {
+     "package_usd": 2780,
+     "wait_weeks": 6
+    }
+   }
+  }
+ ],
+ "living": {
+  "IN": {
+   "hotel_standard": 45,
+   "hotel_comfort": 95,
+   "food_per_person_day": 15,
+   "local_transport_day": 10,
+   "attendant_day": 35,
+   "extra_room_share": 0.3
+  },
+  "GB": {
+   "hotel_standard": 120,
+   "hotel_comfort": 210,
+   "food_per_person_day": 40,
+   "local_transport_day": 25,
+   "attendant_day": 160,
+   "extra_room_share": 0.3
+  },
+  "US": {
+   "hotel_standard": 150,
+   "hotel_comfort": 260,
+   "food_per_person_day": 50,
+   "local_transport_day": 35,
+   "attendant_day": 200,
+   "extra_room_share": 0.3
+  },
+  "AU": {
+   "hotel_standard": 130,
+   "hotel_comfort": 230,
+   "food_per_person_day": 45,
+   "local_transport_day": 30,
+   "attendant_day": 170,
+   "extra_room_share": 0.3
+  },
+  "AE": {
+   "hotel_standard": 95,
+   "hotel_comfort": 190,
+   "food_per_person_day": 35,
+   "local_transport_day": 25,
+   "attendant_day": 80,
+   "extra_room_share": 0.3
+  },
+  "FR": {
+   "hotel_standard": 115,
+   "hotel_comfort": 200,
+   "food_per_person_day": 40,
+   "local_transport_day": 25,
+   "attendant_day": 150,
+   "extra_room_share": 0.3
+  }
+ },
+ "flights_usd": {
+  "IN-IN": 0,
+  "IN-GB": 750,
+  "IN-US": 1150,
+  "IN-AU": 900,
+  "IN-AE": 300,
+  "IN-FR": 750,
+  "GB-IN": 750,
+  "GB-GB": 0,
+  "GB-US": 700,
+  "GB-AU": 1500,
+  "GB-AE": 650,
+  "GB-FR": 150,
+  "US-IN": 1150,
+  "US-GB": 700,
+  "US-US": 0,
+  "US-AU": 1500,
+  "US-AE": 1100,
+  "US-FR": 750,
+  "AU-IN": 900,
+  "AU-GB": 1500,
+  "AU-US": 1500,
+  "AU-AU": 0,
+  "AU-AE": 1000,
+  "AU-FR": 1600,
+  "AE-IN": 300,
+  "AE-GB": 650,
+  "AE-US": 1100,
+  "AE-AU": 1000,
+  "AE-AE": 0,
+  "AE-FR": 650,
+  "FR-IN": 750,
+  "FR-GB": 150,
+  "FR-US": 750,
+  "FR-AU": 1600,
+  "FR-AE": 650,
+  "FR-FR": 0
+ },
+ "visa": {
+  "IN-IN": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Not needed (home country)"
+  },
+  "IN-GB": {
+   "needed": true,
+   "fee_usd": 160,
+   "type": "Standard Visitor visa (medical)"
+  },
+  "IN-US": {
+   "needed": true,
+   "fee_usd": 185,
+   "type": "B-2 visitor visa (medical)"
+  },
+  "IN-AU": {
+   "needed": true,
+   "fee_usd": 130,
+   "type": "Visitor visa (medical treatment)"
+  },
+  "IN-AE": {
+   "needed": true,
+   "fee_usd": 90,
+   "type": "Medical treatment visa"
+  },
+  "IN-FR": {
+   "needed": true,
+   "fee_usd": 100,
+   "type": "Schengen short-stay visa (medical)"
+  },
+  "GB-IN": {
+   "needed": true,
+   "fee_usd": 80,
+   "type": "e-Medical visa"
+  },
+  "GB-GB": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Not needed (home country)"
+  },
+  "GB-US": {
+   "needed": true,
+   "fee_usd": 21,
+   "type": "Electronic travel authorisation"
+  },
+  "GB-AU": {
+   "needed": true,
+   "fee_usd": 15,
+   "type": "Electronic travel authorisation"
+  },
+  "GB-AE": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Visa-free short stay (check medical-stay rules)"
+  },
+  "GB-FR": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Visa-free short stay (check medical-stay rules)"
+  },
+  "US-IN": {
+   "needed": true,
+   "fee_usd": 80,
+   "type": "e-Medical visa"
+  },
+  "US-GB": {
+   "needed": true,
+   "fee_usd": 20,
+   "type": "Electronic travel authorisation"
+  },
+  "US-US": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Not needed (home country)"
+  },
+  "US-AU": {
+   "needed": true,
+   "fee_usd": 15,
+   "type": "Electronic travel authorisation"
+  },
+  "US-AE": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Visa-free short stay (check medical-stay rules)"
+  },
+  "US-FR": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Visa-free short stay (check medical-stay rules)"
+  },
+  "AU-IN": {
+   "needed": true,
+   "fee_usd": 80,
+   "type": "e-Medical visa"
+  },
+  "AU-GB": {
+   "needed": true,
+   "fee_usd": 20,
+   "type": "Electronic travel authorisation"
+  },
+  "AU-US": {
+   "needed": true,
+   "fee_usd": 21,
+   "type": "Electronic travel authorisation"
+  },
+  "AU-AU": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Not needed (home country)"
+  },
+  "AU-AE": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Visa-free short stay (check medical-stay rules)"
+  },
+  "AU-FR": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Visa-free short stay (check medical-stay rules)"
+  },
+  "AE-IN": {
+   "needed": true,
+   "fee_usd": 80,
+   "type": "e-Medical visa"
+  },
+  "AE-GB": {
+   "needed": true,
+   "fee_usd": 160,
+   "type": "Standard Visitor visa (medical)"
+  },
+  "AE-US": {
+   "needed": true,
+   "fee_usd": 185,
+   "type": "B-2 visitor visa (medical)"
+  },
+  "AE-AU": {
+   "needed": true,
+   "fee_usd": 130,
+   "type": "Visitor visa (medical treatment)"
+  },
+  "AE-AE": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Not needed (home country)"
+  },
+  "AE-FR": {
+   "needed": true,
+   "fee_usd": 100,
+   "type": "Schengen short-stay visa (medical)"
+  },
+  "FR-IN": {
+   "needed": true,
+   "fee_usd": 80,
+   "type": "e-Medical visa"
+  },
+  "FR-GB": {
+   "needed": true,
+   "fee_usd": 20,
+   "type": "Electronic travel authorisation"
+  },
+  "FR-US": {
+   "needed": true,
+   "fee_usd": 21,
+   "type": "Electronic travel authorisation"
+  },
+  "FR-AU": {
+   "needed": true,
+   "fee_usd": 15,
+   "type": "Electronic travel authorisation"
+  },
+  "FR-AE": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Visa-free short stay (check medical-stay rules)"
+  },
+  "FR-FR": {
+   "needed": false,
+   "fee_usd": 0,
+   "type": "Not needed (home country)"
+  }
+ },
+ "cover_plans": [
+  {
+   "id": "none",
+   "name": "No cover",
+   "premium_percent": 0,
+   "covers_over_quote_percent": 0,
+   "max_usd": 0,
+   "includes": []
+  },
+  {
+   "id": "essential",
+   "name": "Shield Essential",
+   "partner": "CareShield Medical Travel Insurance (sample partner)",
+   "premium_percent": 3.5,
+   "covers_over_quote_percent": 30,
+   "max_usd": 10000,
+   "includes": [
+    "Unplanned extra ICU or ward days",
+    "Unplanned tests and medicines",
+    "Complication treatment up to 30% above the package"
+   ]
+  },
+  {
+   "id": "plus",
+   "name": "Shield Plus",
+   "partner": "CareShield Medical Travel Insurance (sample partner)",
+   "premium_percent": 5.5,
+   "covers_over_quote_percent": 60,
+   "max_usd": 25000,
+   "includes": [
+    "Everything in Essential",
+    "Up to 60% above the package",
+    "Extended stay for patient and one companion",
+    "Flight change fees if discharge is delayed"
+   ]
+  },
+  {
+   "id": "complete",
+   "name": "Shield Complete",
+   "partner": "CareShield Medical Travel Insurance (sample partner)",
+   "premium_percent": 8.5,
+   "covers_over_quote_percent": 100,
+   "max_usd": 60000,
+   "includes": [
+    "Everything in Plus",
+    "Up to 100% above the package",
+    "Medical escort and repatriation",
+    "24/7 multilingual case manager"
+   ]
+  }
+ ],
+ "ngo": {
+  "name": "CareBridge Patient Aid Foundation (sample partner)",
+  "what": "Means-tested hardship grants for families who cannot meet unforeseen medical bills abroad",
+  "grant_max_usd": 5000,
+  "how": "MediBridge prepares the application with the family; the foundation decides."
+ },
+ "package_inclusions": [
+  "Surgeon and anaesthetist fees",
+  "Operation theatre and standard implant/consumables",
+  "Hospital stay as listed (ward, ICU as per protocol)",
+  "Standard medicines as per package list",
+  "Physiotherapy sessions as listed",
+  "Airport pick-up and drop (patient)"
+ ],
+ "fallback_rates_per_usd": {
+  "USD": 1,
+  "INR": 85.5,
+  "GBP": 0.79,
+  "AUD": 1.55,
+  "AED": 3.6725,
+  "EUR": 0.92
+ }
+}

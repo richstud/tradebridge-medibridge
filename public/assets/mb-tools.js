@@ -1,3 +1,4 @@
+import { compareHospitals, buildPackage, coverOptions } from "./care-tools.js";
 // MediBridge Bill-Shock Guardian tools. Pure logic (no DOM) for unit tests.
 
 function mulberry32(seed) {
@@ -151,9 +152,21 @@ export function auditBill(data, caseId, billId) {
   };
 }
 
-export function createMediBridgeTools({ data, renderPdf, store }) {
+export function createMediBridgeTools({ data, care, rates, renderPdf, store, sendLead }) {
   store.decisions = store.decisions || {};
+  const pick = (i) => Object.fromEntries(["companions", "attendant", "cover", "accommodation", "food", "flights", "visa_help"].filter((k) => i[k] !== undefined).map((k) => [k, i[k]]));
   return {
+    find_treatment_options: async (i) => {
+      const r = compareHospitals(care, { procedure: i.procedure, home_country: i.home_country, destination: i.destination || "any", options: pick(i), rates, limit: 8 });
+      return r;
+    },
+    build_care_package: async (i) => buildPackage(care, { hospital_id: i.hospital_id, procedure: i.procedure, home_country: i.home_country, options: pick(i), rates }),
+    get_cover_options: async (i) => coverOptions(care, { ...i, rates }),
+    request_callback: async (i) => {
+      if (!sendLead) return { status: "recorded (test mode)", reference: "CB-TEST" };
+      const r = await sendLead("callback", { name: i.name, phone: i.phone, time: i.best_time || "Any", language: i.language || "English", notes: i.summary || "", consent: "given via agent after approval" });
+      return r.ok ? { status: "call-back requested", reference: r.reference } : { error: r.error || "could not request call-back" };
+    },
     get_case: async ({ case_id }) => getCase(data, case_id),
     build_risk_adjusted_estimate: async ({ case_id }) => riskAdjustedEstimate(data, case_id),
     load_bill: async ({ case_id, bill_id }) => loadBill(data, case_id, bill_id),

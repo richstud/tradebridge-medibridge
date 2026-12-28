@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MediBridge — Plan your treatment abroad, with no bill shock</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="stylesheet" href="/assets/plan.css" />
+</head>
+<body class="medi">
+  <header class="topbar">
+    <div class="brand"><div class="logo">MB</div><div><h1>MediBridge</h1><p class="tag">Treatment abroad at a clear, all-in price — protected against surprise bills.</p></div></div>
+    <nav><a href="/plan/">Plan treatment</a><a href="/medibridge/">Bill-Shock Guardian</a><a href="/medibridge/?task=plan">Ask the agent</a></nav>
+  </header>
+  <div class="banner">Prototype: hospitals, insurers and the aid foundation are <b>fictional sample partners</b> with illustrative prices. Flights and visa fees are estimates. Treatment must be recommended by your own doctor — MediBridge never gives medical advice.</div>
+
+  <main class="plan">
+    <section class="plan-main">
+      <!-- Step 1 -->
+      <div class="panel step-panel" id="s1">
+        <div class="step-no">1</div>
+        <h2>What treatment has your doctor recommended?</h2>
+        <div class="grid3">
+          <label>Procedure<select id="procedure"></select></label>
+          <label>I live in<select id="home"></select></label>
+          <label>Show prices in<select id="currency"></select></label>
+        </div>
+        <div class="grid3">
+          <label>Treatment country<select id="destination"><option value="any">Best price, any country</option></select></label>
+          <label>People coming with the patient<select id="companions"></select></label>
+          <label>Preferred month<input id="month" type="month" /></label>
+        </div>
+        <div id="compliance" class="compliance" hidden></div>
+        <p class="muted" id="rates-note"></p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="panel step-panel" id="s2">
+        <div class="step-no">2</div>
+        <h2>Compare hospitals — all-in price</h2>
+        <p class="muted">Every price includes treatment, stay, food, transport, flights, visas and your chosen cover, for everyone travelling. Sorted by total cost.</p>
+        <div id="country-best" class="country-best"></div>
+        <div id="hospitals"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="panel step-panel" id="s3">
+        <div class="step-no">3</div>
+        <h2>Build your package — choose what we arrange</h2>
+        <div class="choices">
+          <fieldset><legend>Hotel near the hospital</legend>
+            <label><input type="radio" name="accommodation" value="package_standard" checked /> Standard (from package)</label>
+            <label><input type="radio" name="accommodation" value="package_comfort" /> Comfort (from package)</label>
+            <label><input type="radio" name="accommodation" value="self" /> I'll arrange it myself</label>
+          </fieldset>
+          <fieldset><legend>Food</legend>
+            <label><input type="radio" name="food" value="package" checked /> Include meals (halal / vegetarian)</label>
+            <label><input type="radio" name="food" value="self" /> I'll arrange it myself</label>
+          </fieldset>
+          <fieldset><legend>Flights</legend>
+            <label><input type="radio" name="flights" value="package" checked /> Book flights for us</label>
+            <label><input type="radio" name="flights" value="self" /> I'll book myself</label>
+          </fieldset>
+          <fieldset><legend>Local transport</legend>
+            <label><input type="radio" name="local_transport" value="package" checked /> Airport and hospital transfers</label>
+            <label><input type="radio" name="local_transport" value="self" /> I'll arrange it myself</label>
+          </fieldset>
+          <fieldset><legend>Visa</legend>
+            <label><input type="checkbox" id="visa_help" checked /> Help me with the medical visa (invitation letter, forms, appointment)</label>
+            <p class="muted" id="visa-note"></p>
+          </fieldset>
+          <fieldset><legend>+1 care service</legend>
+            <label><input type="checkbox" id="attendant" /> Add a trained MediBridge care attendant for the whole stay</label>
+            <p class="muted">Helps with hospital paperwork, translation, meals and mobility after surgery.</p>
+          </fieldset>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="panel step-panel shield" id="s4">
+        <div class="step-no">4</div>
+        <h2>🛡️ What if something unexpected happens?</h2>
+        <p><strong>Don't worry — you are covered.</strong> Extra ICU days, an unplanned test or a complication can raise a hospital bill. With MediBridge Shield, unforeseen charges are paid by our insurance partner, not by your family — and our Bill-Shock Guardian checks every bill line against your package.</p>
+        <div id="cover-plans" class="cover-plans"></div>
+        <div class="ngo" id="ngo"></div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="panel step-panel" id="s5">
+        <div class="step-no">5</div>
+        <h2>Happy with the price? Tell us about the patient</h2>
+        <form id="intake" class="intake">
+          <div class="grid2">
+            <label>Patient's full name<input name="patient_name" required /></label>
+            <label>Patient's age<input name="age" type="number" min="0" max="110" required /></label>
+            <label>Your name (if not the patient)<input name="contact_name" /></label>
+            <label>WhatsApp / phone<input name="phone" required placeholder="+971 …" /></label>
+            <label>Email<input name="email" type="email" required /></label>
+            <label>Preferred language<select name="language"><option>English</option><option>Arabic</option><option>Hindi</option><option>French</option><option>Bengali</option><option>Russian</option></select></label>
+          </div>
+          <label>Anything we should know? (mobility, diet, other conditions)<textarea name="notes" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="doctor_recommended" required /> The patient's own doctor has recommended this treatment.</label>
+          <label class="check" id="donor-check" hidden><input type="checkbox" name="legal_donor" /> We have a living related donor and will complete the legal approvals the treatment country requires.</label>
+          <label class="check"><input type="checkbox" name="consent" required /> I agree that MediBridge may contact me about this enquiry. (Prototype: please use test details.)</label>
+          <div class="row"><button class="btn" type="submit">Send my enquiry with this package</button><button class="btn ghost" type="button" data-callback>Request a call-back instead</button></div>
+          <p id="intake-done" class="done" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <aside class="plan-side">
+      <div class="panel summary" id="summary">
+        <h3>Your package</h3>
+        <div id="sum-body"><p class="muted">Choose a procedure to see the all-in price.</p></div>
+        <button class="btn wide" data-callback>📞 Ask a consultant to call me</button>
+        <a class="btn ghost wide center" id="ask-agent" href="/medibridge/?task=plan">Ask the MediBridge agent</a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Callback modal -->
+  <div class="gate" id="cb-modal" hidden>
+    <div class="gate-card">
+      <h3>Request a call-back</h3>
+      <p class="muted">A MediBridge consultant will call you on WhatsApp or phone.</p>
+      <form id="callback" class="intake">
+        <label>Your name<input name="name" required /></label>
+        <label>WhatsApp / phone<input name="phone" required placeholder="+44 …" /></label>
+        <div class="grid2">
+          <label>Best time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+          <label>Language<select name="language"><option>English</option><option>Arabic</option><option>Hindi</option><option>French</option></select></label>
+        </div>
+        <label class="check"><input type="checkbox" name="consent" required /> I agree to be contacted about this enquiry.</label>
+        <div class="row"><button class="btn" type="submit">Request call-back</button><button class="btn ghost" type="button" id="cb-close">Close</button></div>
+        <p id="cb-done" class="done" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/plan.js"></script>
+</body>
+</html>

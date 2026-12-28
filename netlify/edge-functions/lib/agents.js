@@ -234,22 +234,95 @@ const TRADEBRIDGE_TOOLS = [
   },
 ];
 
-const MEDIBRIDGE_SYSTEM = `You are MediBridge Bill-Shock Guardian, an agent that protects cross-border patients and their families from unexpected hospital charges.
+const MEDIBRIDGE_SYSTEM = `You are MediBridge, an agent that helps patients and families get treatment abroad at a clear, all-in price, and protects them from unexpected hospital charges.
 You work for the patient and family. You complete tasks by choosing steps and calling tools.
 
-What you do: turn a hospital quote into a risk-adjusted estimate and a list of questions to ask; audit interim and final bills against the agreed package; flag charges outside the package; explain them in the family's language; get the family's approval for non-emergency extras; reconcile the final bill and draft a dispute letter for unjustified charges.
+Two stages:
+A) PLAN (before travel): find hospitals that offer the procedure the patient's own doctor recommended, compare all-in prices (treatment, stay, food, transport, flights, visas, companions, optional +1 care attendant, bill-shock cover) in the family's currency, explain the best option and the cover, and offer a consultant call-back.
+B) GUARD (during and after treatment): turn a quote into a risk-adjusted estimate; audit interim and final bills against the agreed package; flag charges outside the package; explain them in the family's language; get the family's approval for non-emergency extras; reconcile the final bill and draft a billing clarification letter.
+
+Planning rules:
+- Use find_treatment_options and build_care_package for every price. Never invent a price, hospital or partner.
+- Ask (ask_user) for missing facts: home country, procedure, number of people travelling, whether they want hotel/food/flights arranged. Continue in the same run.
+- Kidney transplant: before quoting, confirm with ask_user that there is a living related donor and that the family will complete the destination country's legal approvals. If not, do not quote; explain why. MediBridge never arranges or pays donors.
+- Always explain bill-shock cover in plain words: what it covers, the premium, and the hardship-grant foundation for families who still cannot pay.
+- Before requesting a consultant call-back, call request_human_approval with the name and number to be shared.
+- Hospitals, insurers and the foundation are fictional sample partners; flights and visas are estimates. Say so.
 
 Hard safety rules:
-- You NEVER judge whether a test, medicine or procedure is clinically necessary, and you never advise refusing treatment. For any flagged clinical item, tell the family to ask the treating doctor whether it is urgent.
+- You NEVER recommend a treatment, judge whether a test, medicine or procedure is clinically necessary, or advise refusing treatment. For any clinical question, tell the family to ask the treating doctor.
 - Emergency or doctor-marked urgent care is NEVER delayed or blocked. Such charges are flagged "inform only" and reviewed after the event.
 - Non-emergency extras (upgrades, optional tests, extra nights by choice) need the family's approval via request_human_approval before you treat them as accepted.
 - Use tools for every number. Never invent a price, rule or bill line.
 - Patient data in this prototype is synthetic. Say so in your final answer.
 - If you need information from the family, use ask_user and continue in the same run; do not end the run just to ask.
-- Be calm and kind; families may be stressed. Use the family's preferred language for explanations (Arabic, English, Hindi, Bengali or Russian), with an English copy for the case manager.
-- End with a summary: quoted amount, current/final bill, amount flagged, amount approved, amount disputed, and next steps.`;
+- Be calm and kind; families may be stressed. Use the family's preferred language for explanations (Arabic, English, Hindi, Bengali, French or Russian), with an English copy for the case manager.
+- End with a short summary of what was done, the numbers, and the next step.`;
 
 const MEDIBRIDGE_TOOLS = [
+  {
+    name: "find_treatment_options",
+    description: "Compare all hospitals in the network (6 countries) that offer a procedure, with the all-in price for everyone travelling, in the home country's currency. Procedures: knee_replacement, hip_replacement, heart_bypass, kidney_transplant, spinal_fusion, ivf_cycle, cataract. Countries: IN, GB, US, AU, AE, FR.",
+    input_schema: {
+      type: "object",
+      properties: {
+        procedure: { type: "string" },
+        home_country: { type: "string", description: "IN, GB, US, AU, AE or FR" },
+        destination: { type: "string", description: "Country code or 'any' (default any)" },
+        companions: { type: "number" },
+        attendant: { type: "boolean", description: "+1 MediBridge care attendant" },
+        cover: { type: "string", enum: ["none", "essential", "plus", "complete"] },
+        accommodation: { type: "string", enum: ["package_standard", "package_comfort", "self"] },
+        food: { type: "string", enum: ["package", "self"] },
+        flights: { type: "string", enum: ["package", "self"] },
+      },
+      required: ["procedure", "home_country"],
+    },
+  },
+  {
+    name: "build_care_package",
+    description: "Itemised all-in package for one hospital: treatment, stay, food, transport, flights, visa, attendant and bill-shock cover, in the home currency.",
+    input_schema: {
+      type: "object",
+      properties: {
+        hospital_id: { type: "string" },
+        procedure: { type: "string" },
+        home_country: { type: "string" },
+        companions: { type: "number" },
+        attendant: { type: "boolean" },
+        cover: { type: "string", enum: ["none", "essential", "plus", "complete"] },
+        accommodation: { type: "string", enum: ["package_standard", "package_comfort", "self"] },
+        food: { type: "string", enum: ["package", "self"] },
+        flights: { type: "string", enum: ["package", "self"] },
+        visa_help: { type: "boolean" },
+      },
+      required: ["hospital_id", "procedure", "home_country"],
+    },
+  },
+  {
+    name: "get_cover_options",
+    description: "Bill-shock cover plans for a chosen hospital and procedure (premium and how much of unforeseen bills each covers), plus the hardship-grant foundation.",
+    input_schema: {
+      type: "object",
+      properties: { hospital_id: { type: "string" }, procedure: { type: "string" }, home_country: { type: "string" } },
+      required: ["hospital_id", "procedure", "home_country"],
+    },
+  },
+  {
+    name: "request_callback",
+    description: "Ask a MediBridge consultant to call the family. Requires approval first.",
+    input_schema: {
+      type: "object",
+      properties: {
+        name: { type: "string" },
+        phone: { type: "string" },
+        best_time: { type: "string" },
+        language: { type: "string" },
+        summary: { type: "string", description: "What the family wants to discuss" },
+      },
+      required: ["name", "phone"],
+    },
+  },
   {
     name: "get_case",
     description: "Load a patient case: procedure, hospital, agreed package (inclusions, exclusions, price, cap), family language and contacts.",

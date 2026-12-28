@@ -10,7 +10,7 @@
 <body class="medi">
   <header class="topbar">
     <div class="brand"><div class="logo">MB</div><div><h1>MediBridge · Bill-Shock Guardian</h1><p class="tag">No surprise hospital bills for patients treated abroad.</p></div></div>
-    <nav><a href="/">Home</a><a href="/tradebridge/">TradeBridge AI</a></nav>
+    <nav><a href="/plan/">Plan treatment</a><a href="/medibridge/?task=plan">Ask the agent</a><a href="/tradebridge/">TradeBridge AI</a></nav>
   </header>
   <div class="banner">Prototype with <b>synthetic</b> patients and bills. MediBridge checks bills against the agreed package only — it never gives medical advice, and emergency care is never delayed.</div>
 
@@ -58,22 +58,38 @@
 
   <script type="module">
     import { mountAgentPage, escHtml } from "/assets/app.js";
+    import { getCode } from "/assets/engine.js";
     import { createMediBridgeTools } from "/assets/mb-tools.js";
     import { renderPdf } from "/assets/pdf.js";
     import { MB_FORMAT } from "/assets/formatters.js";
 
     const presets = [
       {
+        id: "plan", group: "Plan treatment abroad",
+        title: "Knee replacement for my father",
+        hint: "Compares 30 hospitals in 6 countries, all-in price in GBP",
+        goal: "My father (68) lives in Manchester, UK. His doctor has recommended a knee replacement. The NHS wait is very long. My mother and I would travel with him. We want hotel, food and flights arranged, and we are worried about surprise bills. What are our best options and the full cost in pounds?"
+      },
+      {
+        id: "transplant", group: "Plan treatment abroad",
+        title: "Kidney transplant from Dubai",
+        hint: "Shows the legal donor check before any quote",
+        goal: "We live in Dubai. My brother needs a kidney transplant. What would it cost abroad, all included, in AED?"
+      },
+      {
+        group: "Protect against bill shock",
         title: "Before travel: what will it really cost?",
         hint: "Risk-adjusted estimate and questions for the hospital",
         goal: "Case MB-1042. My mother is travelling from Dubai to Mumbai for a knee replacement. The hospital quoted USD 6,000. What could the final bill really be, and what should we ask the hospital in writing before we travel? Please explain it to the family in Arabic."
       },
       {
+        group: "Protect against bill shock",
         title: "During the stay: check the interim bill",
         hint: "Flags charges outside the package; family decides",
         goal: "Case MB-1042. We just received interim bill interim-1. Check it against our package, explain anything unexpected to the family in Arabic, and help us decide what to accept."
       },
       {
+        group: "Protect against bill shock",
         title: "At discharge: reconcile the final bill",
         hint: "Final reconciliation and a billing clarification letter",
         goal: "Case MB-1042. The final bill (final) has arrived. Reconcile it against the package, show what was approved and what is unjustified, and draft a billing clarification letter for the hospital."
@@ -81,6 +97,10 @@
     ];
 
     const labels = {
+      find_treatment_options: "Compare hospitals (6 countries)",
+      build_care_package: "Build all-in package",
+      get_cover_options: "Bill-shock cover options",
+      request_callback: "Request consultant call-back",
       get_case: "Load case and package",
       build_risk_adjusted_estimate: "Risk-adjusted cost estimate",
       load_bill: "Load hospital bill",
@@ -104,11 +124,14 @@
       presets,
       labels,
       formatters: MB_FORMAT,
-      followUpOptions: ["Explain this to the family in Arabic", "Draft the billing clarification letter", "What should we do next?"],
+      followUpOptions: ["Show the cheapest option with cover", "Ask a consultant to call us", "Explain this in Arabic"],
       renderSide,
       buildTools: async (store) => {
-        const data = await fetch("/data/medibridge.json").then((r) => r.json());
-        const tools = createMediBridgeTools({ data, renderPdf, store });
+        const [data, care] = await Promise.all([fetch("/data/medibridge.json").then((r) => r.json()), fetch("/data/care.json").then((r) => r.json())]);
+        let rates = { ...care.fallback_rates_per_usd };
+        try { const r = await fetch("https://open.er-api.com/v6/latest/USD").then((x) => x.json()); if (r?.result === "success") for (const k of Object.keys(rates)) if (r.rates[k]) rates[k] = r.rates[k]; } catch {}
+        const sendLead = (kind, fields) => fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json", "x-access-code": getCode() }, body: JSON.stringify({ kind, fields }) }).then((r) => r.json());
+        const tools = createMediBridgeTools({ data, care, rates, renderPdf, store, sendLead });
         // refresh the side panel after decisions and messages too
         const wrap = (name) => { const f = tools[name]; tools[name] = async (i) => { const r = await f(i); renderSide(store, document.getElementById("side-docs")); return r; }; };
         ["notify_family", "record_decision"].forEach(wrap);

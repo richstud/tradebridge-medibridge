@@ -41,6 +41,14 @@ export const TB_FORMAT = {
 };
 
 export const MB_FORMAT = {
+  find_treatment_options: (o) => o.error ? null : `${o.compliance ? `<p>${badge("Legal check", "warn")} ${e(o.compliance)}</p>` : ""}
+    <p>Compared <b>${o.compared_hospitals}</b> hospitals in 6 countries · prices in ${e(o.currency)}${o.saving_vs_best_at_home ? ` · saves <b>${e(o.currency)} ${n(o.saving_vs_best_at_home)}</b> vs best at home` : ""}</p>
+    <table class="mini"><tr><th>#</th><th>Hospital</th><th>Country</th><th>Treatment</th><th>All-in</th><th>Wait</th></tr>${o.results.slice(0, 6).map((r) => `<tr><td>${r.rank}</td><td>${e(r.hospital)}</td><td>${e(r.country)}</td><td>${n(r.treatment_price)}</td><td><b>${n(r.all_in_total)}</b>${r.rank === 1 ? " " + badge("best", "ok") : ""}</td><td>${r.wait_weeks}w</td></tr>`).join("")}</table><p>${flag(o.data_status)}</p>`,
+  build_care_package: (o) => o.error ? null : `<p><b>${e(o.hospital.name)}</b>, ${e(o.hospital.city)} · ${o.trip_days} days · ${o.travellers} travelling</p>
+    <table class="mini">${o.lines.map((l) => `<tr><td>${e(l.group)}</td><td>${e(l.item)}<br/><span class="muted">${e(l.note)}</span></td><td>${e(o.currency)} ${n(l.amount)}</td></tr>`).join("")}<tr><td></td><td><b>Total</b></td><td><b>${e(o.currency)} ${n(o.total)}</b></td></tr></table>
+    <p>${o.cover ? badge(`Protected: ${o.cover.plan}`, "ok") : badge("No bill-shock cover", "warn")} ${flag(o.data_status)}</p>`,
+  get_cover_options: (o) => o.error ? null : `<table class="mini"><tr><th>Plan</th><th>Premium</th><th>Covers unforeseen bills up to</th></tr>${o.plans.map((p) => `<tr><td>${e(p.name)}</td><td>${e(o.currency)} ${n(p.premium)}</td><td>${e(o.currency)} ${n(p.covers_unforeseen_bills_up_to)}</td></tr>`).join("")}</table><p class="muted">Hardship help: ${e(o.hardship_help.name)}</p><p>${flag(o.data_status)}</p>`,
+  request_callback: (o) => o.error ? null : `<p>${badge("Call-back requested", "ok")} reference <b>${e(o.reference)}</b></p>`,
   get_case: (o) => o.error ? null : `<p><b>${e(o.patient)}</b> · ${e(o.procedure)} · ${e(o.hospital)}</p><p class="muted">Package ${e(o.currency)} ${n(o.package.price)} · written cap ${e(o.currency)} ${n(o.package.cap)} · family language ${e(o.family_language)}</p><p>${flag(o.data_status)}</p>`,
   build_risk_adjusted_estimate: (o) => o.error ? null : `<div class="kpis"><div><b>${e(o.currency)} ${n(o.quoted_package)}</b><span>quoted</span></div><div><b>${e(o.currency)} ${n(o.p50)}</b><span>likely (P50)</span></div><div class="bad"><b>${e(o.currency)} ${n(o.p90)}</b><span>bad case (P90)</span></div></div>
     <p>Chance of going above the written cap: <b>${o.chance_above_cap_percent}%</b> · keep a contingency of <b>${e(o.currency)} ${n(o.suggested_contingency)}</b></p>

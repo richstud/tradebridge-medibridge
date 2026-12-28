@@ -29,6 +29,8 @@ export function mountAgentPage({ agent, presets, buildTools, labels, formatters,
   const wanted = new URLSearchParams(location.search).get("task");
   const pre = presets.find((p) => p.id && p.id === wanted);
   if (pre) $("goal").value = pre.goal;
+  const goalParam = new URLSearchParams(location.search).get("goal");
+  if (goalParam) $("goal").value = goalParam.slice(0, 1500);
 
   let runner;
   const refreshSide = () => renderSide?.(store, $("side-docs"));

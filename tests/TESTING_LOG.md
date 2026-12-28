@@ -4,10 +4,10 @@ How we test, what failed, and what we changed. Results files: `EVAL_RESULTS.md` 
 
 ## Test layers
 
-1. **Unit tests** (`npm test`): 14 tests on the calculation logic.
+1. **Unit tests** (`npm test`): 22 tests on the calculation logic, including the MediBridge care planner (ranking, itemised totals, self-arranged options, home-country trips, transplant compliance, cover plans, currency).
 2. **Evaluation set** (`node tests/run-eval.mjs`): 56 labelled cases with an expected answer each, covering HS classification, full HS-list search, CEPA duty lookup, the Origin Optimizer, buyer screening, DepositBack deadlines and claims, the MediBridge bill audit and cost estimate.
 3. **Live agent runs** (`node tests/live-eval.mjs`): full tasks through the real model, checking that the agent uses the right tools, asks when unsure, requests approval before outward actions, and discloses simulated data.
-4. **Browser walkthrough**: both agents run end to end in a headless browser (questions, approvals, PDFs, audit log) with a scripted model.
+4. **Browser walkthrough**: the patient planner (/plan/) is tested end to end — hospital ranking, options, currency switch, transplant legal check, enquiry and call-back. Both agents also run both agents run end to end in a headless browser (questions, approvals, PDFs, audit log) with a scripted model.
 
 ## Failures found and fixed
 
@@ -28,5 +28,6 @@ How we test, what failed, and what we changed. Results files: `EVAL_RESULTS.md` 
 
 - Detailed tariff data covers 8 product lines; any other valid HS code gets the general CEPA rule, clearly marked **estimated — verify**.
 - DepositBack uses **simulated** bills of entry; customs rules are configurable and marked verify.
-- MediBridge uses **synthetic** patients, bills and add-on frequencies.
+- MediBridge uses **synthetic** patients, bills and add-on frequencies, and **fictional** hospitals, insurers and an aid foundation with illustrative prices. Flights and visa fees are estimates; exchange rates are live.
+- Kidney transplant is quoted only for a living related donor with the legal approvals of the treatment country; MediBridge never arranges or pays donors.
 - The prototype drafts emails, letters and claims; it never sends or submits them.
