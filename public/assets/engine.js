@@ -9,9 +9,25 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 
 export function md(text) {
   const lines = esc(text).split("\n");
-  let html = "", inList = false;
+  let html = "", inList = false, table = null;
+  const inline = (s) => s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const flushTable = () => {
+    if (!table) return;
+    const [head, ...body] = table;
+    html += `<table class="mini"><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</table>`;
+    table = null;
+  };
   for (const raw of lines) {
-    let l = raw.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+    if (/^\s*\|.*\|\s*$/.test(raw)) {
+      if (inList) { html += "</ul>"; inList = false; }
+      if (/^\s*\|[\s:|-]+\|\s*$/.test(raw)) continue; // separator row
+      const cells = raw.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      (table ||= []).push(cells);
+      continue;
+    }
+    if (!raw.trim() && table) continue; // allow blank lines inside a table
+    flushTable();
+    let l = inline(raw);
     if (/^\s*[-*•]\s+/.test(l)) {
       if (!inList) { html += "<ul>"; inList = true; }
       html += `<li>${l.replace(/^\s*[-*•]\s+/, "")}</li>`;
@@ -21,6 +37,7 @@ export function md(text) {
     if (/^#{1,4}\s/.test(l)) html += `<h4>${l.replace(/^#{1,4}\s/, "")}</h4>`;
     else if (l.trim()) html += `<p>${l}</p>`;
   }
+  flushTable();
   if (inList) html += "</ul>";
   return html;
 }
@@ -175,6 +192,7 @@ export function createRunner({ agent, tools, labels = {}, formatters = {}, els, 
           if (u.name === "request_human_approval") {
             output = await waitForApproval(u.input);
             log("approval", { action: u.input.action, input: u.input, output });
+            metrics();
           } else if (u.name === "ask_user") {
             output = await waitForAnswer(u.input);
             log("question", { input: u.input, output });

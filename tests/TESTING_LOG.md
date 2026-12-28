@@ -17,6 +17,8 @@ How we test, what failed, and what we changed. Results files: `EVAL_RESULTS.md` 
 | 2026-12-28 | C10 "embroidered cushion covers" | Suggested kurtas (6211.42) because "embroidered" and "cotton" counted like product names. | Weighted matching: descriptive words count 0.35, product names 1.0; descriptive-only matches always need confirmation. | Low confidence (45%), agent asks. |
 | 2026-12-28 | C11 "Haldi" | Correct code but marked low confidence, so the agent would ask needlessly. | Same weighting: one product name gives 80%. | 80%, no question needed. |
 | 2026-12-28 | C15 "chikan work sarees" | After the first fix, "chikan" (a craft name) made sarees look like kurtas with 80% confidence. | Craft and place names (chikan, Moradabad, Kanpur, Agra, Jaipuri) treated as descriptive words. | 45%, agent asks. |
+| 2026-12-28 | Live run, DepositBack | The agent itself pointed out that an expired shipment counted the full AED 5,400 deposit as "at risk" while the likely loss was about AED 1,440. | Tool now reports worst case and likely loss separately; dashboard label says "worst case". | Consistent numbers. |
+| 2026-12-28 | Live run, result display | Tables in the agent's final answer showed as raw text. | Added table rendering. | Tables render. |
 | 2026-12-28 | C05 "basmati rice 1121" | Test expectation was wrong (expected a question; the match is clear). | Corrected the expected answer. | Pass. |
 
 ## Known limits (disclosed)

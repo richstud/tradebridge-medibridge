@@ -221,7 +221,10 @@ export function computeDeposits(deposits, asOfStr) {
         row.days_overdue = over;
         row.estimated_deduction_aed = tier ? Math.round((deposit * tier.deduct_percent) / 100) : deposit;
         row.estimated_fine_aed = r.late_fine_first_month_aed;
+        // Worst case (never re-exported) vs likely loss if re-exported and filed now.
         row.money_at_risk_aed = deposit + r.late_fine_first_month_aed;
+        row.likely_loss_if_acted_now_aed = row.estimated_deduction_aed + r.late_fine_first_month_aed;
+        row.risk_note = "money_at_risk_aed is the worst case if the goods are never re-exported; likely_loss_if_acted_now_aed applies if re-exported and filed promptly.";
         row.next_action = tier ? "Re-export immediately and file with exit proof to limit the deduction; consult your broker." : "Deposit likely forfeited. Ask your broker about an appeal.";
       }
     } else {
@@ -253,6 +256,7 @@ export function computeDeposits(deposits, asOfStr) {
       deposits_aed: sum("deposit_aed"),
       ready_to_claim_aed: sum("recoverable_aed"),
       money_at_risk_aed: sum("money_at_risk_aed"),
+      money_at_risk_note: "Worst case: includes full deposits that could be forfeited if no action is taken.",
       urgent_count: rows.filter((x) => /URGENT|EXPIRING|EXPIRED/.test(x.status)).length,
     },
     data_status: "SIMULATED sample data; rules marked verify",
