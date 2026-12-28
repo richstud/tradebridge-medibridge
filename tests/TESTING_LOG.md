@@ -21,6 +21,7 @@ How we test, what failed, and what we changed. Results files: `EVAL_RESULTS.md` 
 | 2026-12-28 | Live run, result display | Tables in the agent's final answer showed as raw text. | Added table rendering. | Tables render. |
 | 2026-12-28 | User test: "chilli" | Product not in the 8-line dataset, so the agent asked the owner to type an HS code they did not know. | Added the full HS list (5,613 codes) with search_hs_codes and lookup_hs_code, Indian trade-name synonyms, and a rule that the agent finds the code itself and only asks the owner to confirm. | Chilli powder → 0904.22 found automatically. |
 | 2026-12-28 | S01 "chilli powder" (first version) | Search ranked "mica powder" first: the word "powder" outweighed the product. | Form words (powder, dried, sticks, red…) only break ties; product words decide. | 0904.22 ranked first. |
+| 2026-12-28 | User test: typing an answer | Keys typed into the agent's answer box (and the access-code box) did not appear. The Enter-key handler returned false for every other key, which cancels the keystroke. | Rewrote both handlers; browser test now types answers key by key instead of filling them. | Typing works. |
 | 2026-12-28 | C05 "basmati rice 1121" | Test expectation was wrong (expected a question; the match is clear). | Corrected the expected answer. | Pass. |
 
 ## Known limits (disclosed)

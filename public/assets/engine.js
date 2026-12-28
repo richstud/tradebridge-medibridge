@@ -141,7 +141,7 @@ export function createRunner({ agent, tools, labels = {}, formatters = {}, els, 
       el.querySelectorAll(".opt").forEach((b) => (b.onclick = () => finish(b.textContent)));
       const inp = el.querySelector(".answer");
       el.querySelector(".send").onclick = () => inp.value.trim() && finish(inp.value.trim());
-      inp.onkeydown = (e) => e.key === "Enter" && inp.value.trim() && finish(inp.value.trim());
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && inp.value.trim()) finish(inp.value.trim()); });
     });
 
   async function saveLog() {
@@ -259,7 +259,7 @@ export function accessGate(onReady) {
     onReady();
   };
   wrap.querySelector("#gate-go").onclick = go;
-  wrap.querySelector("#gate-code").onkeydown = (e) => e.key === "Enter" && go();
+  wrap.querySelector("#gate-code").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
 }
 
 export function resetCode() {
